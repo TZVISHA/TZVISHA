@@ -123,7 +123,7 @@ def cover_short():
   <div class="c-rose">{rose(560)}</div>
   <div class="c-top">KOSHER CRUISE OPERATIONS · FIELD GUIDE</div>
   <div class="c-emblem">{EMBLEM}</div>
-  <div class="c-kicker">{"המדריך למשגיח וערכות העבודה" if os.environ.get("MANUAL_ONE") else "המדריך המקוצר למשגיח"}</div>
+  <div class="c-kicker">{"המדריך למשגיח וערכות העבודה" if os.environ.get("MANUAL_ONE") else "המדריך הפשוט למשגיח"}</div>
   <div class="c-title">ניהול הכשרות</div>
   <div class="c-title2">באוניות קרוז</div>
   <div class="c-orn"><span></span><i>◆</i><span></span></div>
