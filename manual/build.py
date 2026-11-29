@@ -123,11 +123,11 @@ def cover_short():
   <div class="c-rose">{rose(560)}</div>
   <div class="c-top">KOSHER CRUISE OPERATIONS · FIELD GUIDE</div>
   <div class="c-emblem">{EMBLEM}</div>
-  <div class="c-kicker">המדריך המקוצר למשגיח</div>
+  <div class="c-kicker">{"המדריך למשגיח וערכות העבודה" if os.environ.get("MANUAL_ONE") else "המדריך המקוצר למשגיח"}</div>
   <div class="c-title">ניהול הכשרות</div>
   <div class="c-title2">באוניות קרוז</div>
   <div class="c-orn"><span></span><i>◆</i><span></span></div>
-  <div class="c-for">עמוד אחד לכל נושא – לעבודה בשטח</div>
+  <div class="c-for">{"הכול בקובץ אחד: המדריך, הוראות לצוות, רשימות ביקורת, תפריטים ושילוט" if os.environ.get("MANUAL_ONE") else "עמוד אחד לכל נושא – לעבודה בשטח"}</div>
   <div class="c-scope">הפירוט המלא – בספר הנהלים, מהדורה {VERSION}</div>
   <div class="c-foot">מהדורה {VERSION} &nbsp;·&nbsp; {STATUS}</div>
 </div></div></div>"""

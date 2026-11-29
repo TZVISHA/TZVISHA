@@ -1,7 +1,8 @@
 # ניהול הכשרות באוניות קרוז – ספר נהלים V1.0 (קובצי מקור)
 
 ## תוצרים
-- `Kosher_Cruise_Manual_V1.0.pdf` – קריאה במסך והדפסה משרדית (A4).
+- `Kosher_Cruise_Guide_and_Kits_V1.0.pdf` – **הקובץ לעבודה**: המדריך המקוצר וכל ערכות העבודה בקובץ אחד (`python3 make_one.py`).
+- `Kosher_Cruise_Manual_V1.0.pdf` – הספר המלא, לעיון (A4).
 - `Kosher_Cruise_Manual_V1.0_PRINT.pdf` – לבית הדפוס: 3 מ״מ גלישה וסימני חיתוך.
 - `reports/` – רשימת שינויים, דוח ביקורת, נושאים לרב, מנות שהוסרו.
 - `Kosher_Cruise_Manual_V012.pdf`, `legacy/` – המהדורה הקודמת ומקורותיה.

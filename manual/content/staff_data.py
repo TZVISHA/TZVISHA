@@ -358,6 +358,8 @@ DEPTS = [
          _r("coord",
             "כל בקשת אורח, מנה מיוחדת, ארוחת ילדים או אלרגיה – הפנו לשף הכשר. אין לאלתר.",
             "Refer every guest request, special meal, children's meal or allergy to the KOSHER CHEF. Never improvise."),
+         {"tag": "must", "he": "הצלחות מסומנות MEAT או DAIRY. הגישו רק בצלחת המסומנת לסוג הארוחה.",
+          "en": "Plates are marked MEAT or DAIRY. Use only the plates marked for this meal."},
          CORE,
      ]},
 
@@ -393,6 +395,8 @@ DEPTS = [
          _r("must",
             "אם התגלתה טעות – הפסיקו מיד את השימוש בכלי ודווחו לשף הכשר.",
             "If a mistake happens, stop using the item at once. Report it to the KOSHER CHEF."),
+         {"tag": "must", "he": "הצלחות מסומנות: בשרי (MEAT) או חלבי (DAIRY). שטפו ואחסנו אותן בנפרד, והחזירו כל צלחת רק למקומה.",
+          "en": "Plates are marked MEAT or DAIRY. Wash and store them separately. Return each plate only to its own place."},
          CORE,
      ]},
 
