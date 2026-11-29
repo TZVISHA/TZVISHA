@@ -1,0 +1,389 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<title>ניהול כשרות באוניות קרוז</title><style>@font-face { font-family: "Heebo"; src: url("fonts/heebo.ttf"); font-weight: 100 900; }
+@font-face { font-family: "Assistant"; src: url("fonts/assistant.ttf"); font-weight: 200 800; }
+
+:root {
+  --navy: #13293d;
+  --teal: #1b766e;
+  --teal-soft: #e8f2f0;
+  --gold: #c39a52;
+  --gold-soft: #fbf4e6;
+  --ink: #1f2a33;
+  --muted: #5b6770;
+  --line: #d9e0e4;
+  --row: #f3f6f7;
+  --meat: #b0323a;
+  --dairy: #2a66a8;
+  --pareve: #2f8457;
+  --open: #b46a12;
+}
+
+@page { size: A4; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Assistant", "Heebo", sans-serif;
+  font-size: 11.6pt; line-height: 1.55; color: var(--ink);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+strong, b { font-weight: 700; }
+
+.page { page-break-after: always; break-after: page; }
+.page:last-child { page-break-after: auto; break-after: auto; }
+
+/* chapter header */
+.strip {
+  display: flex; align-items: center; gap: 10px;
+  font-family: "Heebo"; font-size: 9pt; font-weight: 600; letter-spacing: .3px;
+  color: var(--teal); text-transform: uppercase;
+}
+.strip .num {
+  background: var(--navy); color: #fff; padding: 2px 10px; border-radius: 3px; font-weight: 700;
+}
+h1 {
+  font-family: "Heebo"; font-weight: 800; color: var(--navy);
+  font-size: 25pt; line-height: 1.15; margin: 8px 0 2px;
+}
+.sub { color: var(--muted); font-size: 11.5pt; margin: 0 0 12px; padding-bottom: 10px;
+       border-bottom: 2px solid var(--gold); }
+h2 {
+  font-family: "Heebo"; font-weight: 700; color: var(--teal);
+  font-size: 13.5pt; margin: 14px 0 6px; break-after: avoid;
+}
+p { margin: 0 0 8px; }
+.note { font-size: 10pt; color: var(--muted); border-right: 3px solid var(--line); padding-right: 10px; margin-top: 8px; }
+
+ul { margin: 0 0 6px; padding: 0 18px 0 0; }
+ul li { margin: 0 0 5px; padding-right: 2px; }
+ul li::marker { color: var(--gold); }
+
+/* callouts */
+.callout {
+  background: var(--teal-soft); border-right: 4px solid var(--teal);
+  padding: 8px 12px 9px; border-radius: 3px; margin: 10px 0; break-inside: avoid;
+}
+.callout .ct { font-family: "Heebo"; font-weight: 700; color: var(--teal); font-size: 11.5pt; margin-bottom: 2px; }
+.callout.warn { background: var(--gold-soft); border-right-color: var(--gold); }
+.callout.warn .ct { color: #8a6420; }
+
+/* tables */
+table { width: 100%; border-collapse: collapse; margin: 6px 0 8px; font-size: 10.8pt; break-inside: avoid; }
+th {
+  background: var(--navy); color: #fff; font-family: "Heebo"; font-weight: 600;
+  text-align: right; padding: 6px 10px; font-size: 10.5pt;
+}
+td { padding: 6px 10px; vertical-align: top; border-bottom: 1px solid var(--line); }
+tbody tr:nth-child(odd) td { background: var(--row); }
+td.k { font-family: "Heebo"; font-weight: 700; color: var(--navy); }
+td.meat, td.dairy, td.pareve { color: #fff !important; font-family: "Heebo"; font-weight: 700; }
+td.meat { background: var(--meat) !important; }
+td.dairy { background: var(--dairy) !important; }
+td.pareve { background: var(--pareve) !important; }
+td.open { color: var(--open); font-weight: 700; font-family: "Heebo"; }
+
+/* TOC */
+.toc { margin: 4px 0 6px; }
+.toc-part { font-family: "Heebo"; font-weight: 700; color: var(--teal); font-size: 10.5pt;
+            margin: 6px 0 1px; padding-bottom: 1px; border-bottom: 1px solid var(--line); }
+.toc-row { display: flex; align-items: baseline; gap: 8px; font-size: 10.5pt; line-height: 1.45; }
+.toc-row .tn { width: 58px; flex: none; color: var(--muted); font-size: 9.5pt; }
+.toc-row .tl { flex: none; max-width: 78%; }
+.toc-row .dots { flex: 1; border-bottom: 1px dotted #a9b3b9; transform: translateY(-4px); }
+.toc-row .tp { width: 22px; text-align: left; font-family: "Heebo"; font-weight: 700; color: var(--navy); }
+.gloss { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; font-size: 9.8pt; line-height: 1.4; }
+.gloss .g b { display: block; color: var(--navy); font-family: "Heebo"; font-size: 9.8pt; }
+.gloss .g span { color: var(--muted); }
+.codes { display: flex; gap: 10px; }
+.code { flex: 1; color: #fff; border-radius: 4px; padding: 5px 12px; display: flex; justify-content: space-between;
+        font-family: "Heebo"; font-size: 10.5pt; }
+.code.meat { background: var(--meat); } .code.dairy { background: var(--dairy); } .code.pareve { background: var(--pareve); }
+
+/* forms & checklists */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }
+ul.check { list-style: none; padding: 0; }
+ul.check li { position: relative; padding: 3px 26px 3px 0; margin: 0 0 3px; border-bottom: 1px solid var(--line); font-size: 10.8pt; }
+ul.check li::before { content: ""; position: absolute; right: 2px; top: 7px; width: 13px; height: 13px;
+                      border: 1.6px solid var(--teal); border-radius: 2px; }
+.fill { display: flex; align-items: flex-end; gap: 8px; margin: 9px 0; font-size: 10.8pt; }
+.fill span:first-child { flex: none; color: var(--muted); }
+.fill .line { flex: 1; border-bottom: 1px solid #8d989f; height: 1em; }
+.sign { display: flex; gap: 18px; margin-top: 14px; }
+.sign .fill { flex: 1; }
+.lines div { border-bottom: 1px solid var(--line); height: 26px; }
+table.form td { height: 34px; }
+table.form td:not(.k) { border-left: 1px solid var(--line); }
+
+/* English appendix */
+.en { font-family: "Heebo"; text-align: left; }
+.en-title { color: var(--navy); font-size: 15pt; margin-top: 2px; }
+.en-lead { color: var(--muted); font-size: 10.5pt; }
+.en-item { border-left: 3px solid var(--teal); padding: 2px 0 2px 10px; margin: 0 0 8px; break-inside: avoid; }
+.en-item h3 { margin: 0 0 1px; font-size: 11pt; color: var(--teal); }
+.en-item p { margin: 0; font-size: 10.3pt; line-height: 1.45; }
+.en-fill { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; margin-top: 10px; }
+
+/* poster */
+.poster {
+  margin-top: 12px; background: var(--navy); color: #fff; border-radius: 8px;
+  padding: 26px 34px 24px; font-family: "Heebo"; text-align: left; border: 6px solid var(--gold);
+}
+.p-top { color: var(--gold); letter-spacing: 4px; font-weight: 700; font-size: 13pt; }
+.p-title { font-size: 40pt; font-weight: 900; line-height: 1.05; margin: 6px 0 18px; }
+.poster ol { margin: 0 0 18px; padding-left: 26px; font-size: 16pt; line-height: 1.55; }
+.poster ol li::marker { color: var(--gold); font-weight: 800; }
+.p-codes { display: flex; gap: 10px; margin-bottom: 18px; }
+.p-codes span { flex: 1; text-align: center; padding: 8px 4px; border-radius: 4px; font-weight: 800; font-size: 12.5pt; }
+.p-codes .meat { background: var(--meat); } .p-codes .dairy { background: var(--dairy); } .p-codes .pareve { background: var(--pareve); }
+.p-bottom { background: var(--gold); color: var(--navy); text-align: center; font-weight: 900; font-size: 20pt;
+            padding: 10px; border-radius: 4px; letter-spacing: 1px; }
+
+/* staff cards */
+.card-head { border-bottom: 2px solid var(--gold); padding-bottom: 8px; margin-bottom: 10px; }
+.card-head h1 { margin-bottom: 0; }
+.en-h { text-align: left; font-family: "Heebo"; font-weight: 700; color: var(--teal); letter-spacing: 1px; font-size: 12pt; margin-top: -26px; }
+ol.rules { list-style: none; padding: 0; margin: 0; }
+ol.rules li { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+ol.rules .n { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: #fff;
+              font-family: "Heebo"; font-weight: 700; font-size: 10.5pt; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+ol.rules .he { font-family: "Heebo"; font-weight: 600; font-size: 14.5pt; line-height: 1.45; color: var(--ink); }
+ol.rules .en-r { text-align: left; color: var(--muted); font-size: 11.5pt; line-height: 1.4; margin-top: 4px; font-family: "Heebo"; }
+.card-foot { margin-top: 14px; background: var(--navy); color: #fff; border-radius: 4px; padding: 9px 14px;
+             display: flex; justify-content: space-between; font-family: "Heebo"; font-weight: 700; font-size: 11.5pt; }
+.card-foot span[dir=ltr] { color: var(--gold); letter-spacing: 1px; }
+
+/* cover */
+.cover-doc { margin: 0; }
+.cover { width: 210mm; height: 297mm; background: var(--navy); color: #fff; position: relative; padding: 18mm 18mm; overflow: hidden; }
+.cover::before { content: ""; position: absolute; left: -60mm; bottom: -70mm; width: 190mm; height: 190mm; border-radius: 50%;
+                 border: 22mm solid rgba(195,154,82,.10); }
+.c-top { font-family: "Heebo"; font-weight: 700; color: var(--gold); letter-spacing: 2px; font-size: 10pt; direction: ltr; text-align: left; }
+.c-main { margin-top: 42mm; }
+.c-kicker { font-family: "Heebo"; color: var(--gold); font-weight: 600; font-size: 13pt; }
+.c-title { font-family: "Heebo"; font-weight: 900; font-size: 52pt; line-height: 1.08; margin: 8px 0 0; }
+.c-title span { color: #7fd1c4; }
+.c-rule { width: 60mm; height: 3px; background: var(--gold); margin: 12mm 0 8mm; }
+.c-for { font-family: "Heebo"; font-weight: 600; font-size: 18pt; }
+.c-scope { color: #c9d4dc; font-size: 13pt; margin-top: 4px; }
+.c-boxes { position: absolute; right: 18mm; left: 18mm; bottom: 34mm; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6mm; }
+.c-boxes div { background: rgba(255,255,255,.07); border-top: 3px solid var(--gold); padding: 10px 12px; font-size: 10pt; line-height: 1.5; color: #dbe4ea; }
+.c-boxes b { display: block; color: #fff; font-family: "Heebo"; font-size: 11.5pt; margin-bottom: 3px; }
+.c-foot { position: absolute; right: 18mm; left: 18mm; bottom: 16mm; font-size: 10pt; color: #aebbc5;
+          border-top: 1px solid rgba(255,255,255,.18); padding-top: 8px; }
+</style></head>
+<body class="">
+<section class="page">
+  <div class="strip"><span class="num">00</span><span class="part">פתח דבר</span></div>
+  <h1>תוכן העניינים</h1>
+  <p class="sub">מבנה החוברת, מונחים וקוד צבעים</p>
+  <div class="toc"><div class="toc-part">חלק א׳ · עקרונות והקמה</div><div class="toc-row"><span class="tn">פרק 1</span><span class="tl">תפקיד המשגיח ועקרונות הכשרות</span><span class="dots"></span><span class="tp">2</span></div><div class="toc-row"><span class="tn">פרק 2</span><span class="tl">לפני העלייה לאונייה</span><span class="dots"></span><span class="tp">3</span></div><div class="toc-row"><span class="tn">פרק 3</span><span class="tl">הקמת המטבח הכשר והכשרת ציוד</span><span class="dots"></span><span class="tp">4</span></div><div class="toc-part">חלק ב׳ · עבודה שוטפת</div><div class="toc-row"><span class="tn">פרק 4</span><span class="tl">שגרת העבודה של המשגיח</span><span class="dots"></span><span class="tp">5</span></div><div class="toc-row"><span class="tn">פרק 5</span><span class="tl">אספקה, מחסנים וקצבייה</span><span class="dots"></span><span class="tp">6</span></div><div class="toc-row"><span class="tn">פרק 6</span><span class="tl">מחלקות המטבח</span><span class="dots"></span><span class="tp">7</span></div><div class="toc-row"><span class="tn">פרק 7</span><span class="tl">המסעדה והשירות</span><span class="dots"></span><span class="tp">8</span></div><div class="toc-row"><span class="tn">פרק 8</span><span class="tl">שטיפת כלים וסימון</span><span class="dots"></span><span class="tp">9</span></div><div class="toc-part">חלק ג׳ · שבת</div><div class="toc-row"><span class="tn">פרק 9</span><span class="tl">שבת – המטבח והמסעדה</span><span class="dots"></span><span class="tp">10</span></div><div class="toc-row"><span class="tn">פרק 10</span><span class="tl">שבת – הנוסעים ולוח הזמנים</span><span class="dots"></span><span class="tp">11</span></div><div class="toc-row"><span class="tn">פרק 11</span><span class="tl">שבת – בית הכנסת</span><span class="dots"></span><span class="tp">12</span></div><div class="toc-row"><span class="tn">פרק 12</span><span class="tl">שבת – סדר הארוחות</span><span class="dots"></span><span class="tp">13</span></div><div class="toc-part">חלק ד׳ · בקרה וסיום</div><div class="toc-row"><span class="tn">פרק 13</span><span class="tl">תפריטים ושירותים מיוחדים</span><span class="dots"></span><span class="tp">14</span></div><div class="toc-row"><span class="tn">פרק 14</span><span class="tl">בקרה, הדרכת צוות וסיום הקרוז</span><span class="dots"></span><span class="tp">15</span></div><div class="toc-part">נספחים</div><div class="toc-row"><span class="tn">נספח א</span><span class="tl">רשימות ביקורת למשגיח</span><span class="dots"></span><span class="tp">16</span></div><div class="toc-row"><span class="tn">נספח ב</span><span class="tl">Pre-Cruise Coordination Checklist – דרישות מקדימות לאונייה</span><span class="dots"></span><span class="tp">17</span></div><div class="toc-row"><span class="tn">נספח ג</span><span class="tl">טופס תיאום זמני פעילות</span><span class="dots"></span><span class="tp">18</span></div><div class="toc-row"><span class="tn">נספח ד</span><span class="tl">שלט לצוות: STOP &amp; ASK THE KOSHER CHEF</span><span class="dots"></span><span class="tp">19</span></div><div class="toc-row"><span class="tn">נספח ה</span><span class="tl">כרטיסי הדרכה לצוות האונייה (9 כרטיסים)</span><span class="dots"></span><span class="tp">20</span></div></div>
+  <h2>מונחים</h2>
+  <div class="gloss"><div class="g"><b>Kosher Chef / השף הכשר</b><span>הכינוי של המשגיח מול צוות האונייה. כל שאלה של איש צוות מופנית אליו.</span></div><div class="g"><b>הרב האחראי</b><span>הסמכות ההלכתית של הקבוצה. כל הכרעה הלכתית ושינוי נוהל – רק באישורו.</span></div><div class="g"><b>פרווה (Pareve)</b><span>מזון או כלי שאינו בשרי ואינו חלבי.</span></div><div class="g"><b>חלב ישראל (Chalav Yisrael)</b><span>חלב ומוצריו בהשגחה מלאה מזמן החליבה.</span></div><div class="g"><b>בישול ישראל</b><span>בישול שבו המשגיח מדליק את האש או מתחיל את הבישול, לפי הנוהל.</span></div><div class="g"><b>הכשרה</b><span>תהליך הכנת ציוד קיים לשימוש כשר, לפי הוראות הרב.</span></div></div>
+  <h2>קוד הצבעים לאורך החוברת ובמטבח</h2>
+  <div class="codes">
+    <div class="code meat"><b>אדום</b><span>בשרי</span></div>
+    <div class="code dairy"><b>כחול</b><span>חלבי</span></div>
+    <div class="code pareve"><b>ירוק</b><span>פרווה</span></div>
+  </div>
+</section>
+<section class="page">
+  <div class="strip"><span class="num">01</span><span class="part">חלק א׳ · עקרונות והקמה</span></div>
+  <h1>תפקיד המשגיח ועקרונות הכשרות</h1>
+  <p class="sub">אחריות מקצועית, סמכויות וכללי היסוד</p>
+  <div class="callout info"><div class="ct">עקרון האחריות</div><div>המשגיח אחראי על רציפות הפיקוח – מקבלת חומרי הגלם ועד הגשת המנה לנוסע. בכל ספק הוא פונה לרב האחראי, וצוות האונייה פונה אליו.</div></div><h2>כללי היסוד</h2><ul><li><strong>מקור אחד בלבד:</strong> כל המזון לקבוצה מגיע מהמטבח הכשר ומהעמדות המאושרות. אין להביא מזון ממטבח אחר.</li><li><strong>אישור מוצרים:</strong> כל מוצר חייב להיות מאושר. מוצר ללא חותמת כשרות – רק לאחר אישור הרב האחראי.</li><li><strong>הפרדת בשר וחלב:</strong> הפרדה מלאה בכלים, בציוד ובאזורי העבודה. חלב ישראל ואבקת חלב ישראל בלבד.</li><li><strong>בישול ישראל:</strong> לפי מרן השולחן ערוך ובהתאם להנחיות הרב.</li><li><strong>קינוחים ושעת התה:</strong> פרווה כברירת מחדל. חריגים חלביים – רק באישור, בסימון ובאחסון נפרד.</li><li><strong>רציפות:</strong> המשגיח אחראי על כל שרשרת המזון. אין להכריע בשאלה הלכתית ללא הסמכות המתאימה.</li></ul><div class="callout warn"><div class="ct">אין מאלתרים בכשרות</div><div>כל שאלה, ספק או בקשה מיוחדת מחייבים פנייה למשגיח לפני פעולה. מול עובדי האונייה המשגיח מוצג כ־Kosher Chef.</div></div><h2>למי מיועדת החוברת</h2><p class="">למשגיחי כשרות ולמנהלי קבוצות בקרוזים כשרים. החוברת מלווה את העבודה מההכנות שלפני ההפלגה, דרך העבודה השוטפת והשבת, ועד סגירת המטבח בסיום הקרוז. הנספחים מיועדים להדפסה: רשימות ביקורת, טפסי תיאום, שלט לצוות וכרטיסי הדרכה דו־לשוניים.</p>
+</section>
+<section class="page">
+  <div class="strip"><span class="num">02</span><span class="part">חלק א׳ · עקרונות והקמה</span></div>
+  <h1>לפני העלייה לאונייה</h1>
+  <p class="sub">תיאום מקדים, ציוד מהבית ופגישת פתיחה</p>
+  <h2>מה דורשים מחברת האוניות</h2><table class=""><colgroup><col style="width:24%"><col style="width:76%"></colgroup><thead><tr><th>נושא</th><th>דרישה</th></tr></thead><tbody><tr><td class="k">מסעדה ושירות</td><td class="">מסעדה או מתחם נפרד, מקומות חיץ ושולחנות פנויים, מסלולי שירות ועמדות מלצרים נפרדים.</td></tr><tr><td class="k">מטבח וציוד</td><td class="">עמדות ייעודיות לציוד הכנה, בישול, חימום, אפייה, קירור, מחסנים ושטיפת כלים; כוח אדם לפי היקף הקבוצה.</td></tr><tr><td class="k">חומרי גלם</td><td class="">אספקה בהתאם לאישורי הרב, כולל מרגרינה פרווה וחלב סויה בכמות מספקת.</td></tr><tr><td class="k">עלייה מוקדמת</td><td class="">עלייה יום עד יומיים לפני הנוסעים; זמינות הציוד להכשרה; הקצאת ציוד שבת ומעלית שבת (בתשלום, לפי ההסדר).</td></tr><tr><td class="k">תפריט ושעות</td><td class="">תכנון תפריט גמיש מול השף לפי האספקה ויכולות האונייה; שעות העבודה נקבעות לפי פעילות האונייה.</td></tr></tbody></table><h2>ציוד להביא מהבית</h2><table class=""><colgroup><col style="width:50%"><col style="width:50%"></colgroup><thead><tr><th>ציוד דתי</th><th>ציוד כשרות ותפעול</th></tr></thead><tbody><tr><td class="">ספר תורה, סידורים, חומשים, ברכונים ונטלות</td><td class="">טושים אדום, כחול וירוק, מדבקות, סרטי סימון וחותמות</td></tr><tr><td class="">נרות LED; בשמים, גביע, כוסות וצלחת להבדלה (נר – רק באישור האונייה)</td><td class="">שילוט, נוהלי עבודה וציוד להדפסת לוחות זמנים</td></tr></tbody></table><h2>סיור ופגישת פתיחה</h2><ul><li><strong>סיור:</strong> מטבח, קצבייה, מאפייה, קונדיטוריה, מחסנים, מסעדה ומערך השטיפה.</li><li><strong>פגישה:</strong> השף הראשי, מנהל המסעדה, אחראי האספקה והניקיון, מנהלי המחלקות והצוות הטכני.</li><li><strong>בסיום הפגישה:</strong> לסכם אחראי לכל נושא, לוח זמנים להכשרה ודרך התקשורת בזמן הקרוז.</li></ul>
+</section>
+<section class="page">
+  <div class="strip"><span class="num">03</span><span class="part">חלק א׳ · עקרונות והקמה</span></div>
+  <h1>הקמת המטבח הכשר והכשרת ציוד</h1>
+  <p class="sub">רשימת ציוד לפי מחלקה, הכשרה וסימון</p>
+  <h2>ציוד נדרש לפי מחלקה</h2><table class=""><colgroup><col style="width:30%"><col style="width:70%"></colgroup><thead><tr><th>מחלקה</th><th>ציוד נדרש</th></tr></thead><tbody><tr><td class="k">מטבח חם</td><td class="">גריל, כיריים, משטחי עבודה, צ׳יפסר, סיר תעשייתי (Bratt Pan), תנור בישול</td></tr><tr><td class="k">שמירת חום</td><td class="">ארונות ותנורי חימום, פס הגשה חם</td></tr><tr><td class="k">פס קר</td><td class="">משטח עבודה, מקררים, מגשים ומכלים</td></tr><tr><td class="k">מאפייה, קונדיטוריה ופיצה</td><td class="">תנורים ייעודיים, עגלה, משטח קר, מקרר וכלי אפייה</td></tr><tr><td class="k">קצבייה</td><td class="">משטחים, סכינים, כלי חיתוך ומכלי אחסון והפשרה</td></tr><tr><td class="k">מסעדה ושטיפה</td><td class="">כלי אוכל והגשה, עמדת קפה, כיורים, מדיחים ועגלות</td></tr></tbody></table><h2>הכשרת ציוד</h2><ul><li><strong>השבתה:</strong> לדרוש השבתת ציוד למשך 24 שעות לפני ההכשרה, ולתאם ניקוי יסודי עם אחראי הניקיון. עדיף ציוד חדש כשאפשר.</li><li><strong>שיטה:</strong> כל הכשרה מתבצעת לפי הוראת הרב ובסיוע הצוות המוסמך של האונייה.</li><li><strong>אין קיצורי דרך:</strong> ניקוי כימי אינו מחליף אוטומטית 24 שעות השבתה. ציוד שלא ניתן להכשיר – לא משתמשים בו.</li><li><strong>ציוד שנוסף בהמשך:</strong> נבדק, מוכשר ומסומן לפני שימוש.</li></ul><h2>סימון</h2><table class=""><colgroup><col style="width:22%"><col style="width:78%"></colgroup><thead><tr><th>סימון</th><th>ייעוד</th></tr></thead><tbody><tr><td class="meat">בשרי</td><td class="">מטבח ותנור מרכזיים, ציוד בשרי</td></tr><tr><td class="dairy">חלבי</td><td class="">כלים ומגשי גבינות, ציוד חלבי ייעודי</td></tr><tr><td class="pareve">פרווה</td><td class="">פס קר, ירקות, פירות וכלים ייעודיים</td></tr></tbody></table>
+</section>
+<section class="page">
+  <div class="strip"><span class="num">04</span><span class="part">חלק ב׳ · עבודה שוטפת</span></div>
+  <h1>שגרת העבודה של המשגיח</h1>
+  <p class="sub">נוכחות, שליטה בתפריט ובקרה לאורך היום</p>
+  <div class="callout warn"><div class="ct">עמידה בזמנים היא חובה</div><div>המשגיח מגיע לפני תחילת העבודה ומתאים את שעותיו לפעילות האונייה. אין לאפשר פעילות המחייבת פיקוח לפני הגעתו.</div></div><h2>סדר יום</h2><table class=""><colgroup><col style="width:22%"><col style="width:78%"></colgroup><thead><tr><th>שלב</th><th>מה בודקים</th></tr></thead><tbody><tr><td class="k">פתיחת יום</td><td class="">חותמות, עגלת כלים, ניקיון והכשרות נדרשות; המשגיח מפקח על ההדלקה ועל תחילת הבישול לפי נוהל בישול ישראל.</td></tr><tr><td class="k">תכנון</td><td class="">תיאום יומי עם השף: תפריט, בישולים, קצבייה, מאפייה וקונדיטוריה.</td></tr><tr><td class="k">במהלך היום</td><td class="">פיקוח על חומרי גלם, בישול, אפייה, ירקות והכנת מנות; ביקורות פתע.</td></tr><tr><td class="k">לפני כל ארוחה</td><td class="">הגעה לפני הפתיחה; בדיקת המנות, הכלים ועמדות השירות; נוכחות במהלך הארוחה.</td></tr><tr><td class="k">הפסקות</td><td class="">הבישול נעצר כשהעובדים יוצאים; הפיקוח מתחדש עם חזרתם.</td></tr><tr><td class="k">סיום יום</td><td class="">סיום פעילות, החזרת כלים, אחסון ונעילה או חתימה; תיאום פעילות חריגה.</td></tr></tbody></table><h2>שליטה מלאה בתהליך</h2><p class="">המשגיח מכיר את התפריט, את מקור כל רכיב, את מקום ההכנה ומועדה ואת השינויים שבוצעו. מומלץ לצלם תפריטים ועמדות הגשה לתיעוד.</p><h2>חלוקת תפקידים</h2><p class="">כשיש כמה משגיחים – לחלק ביניהם אחריות ולתאם כיסוי בהפסקות ובתפילות. מומלץ שהמשגיח ישתתף בתפילות כדמות רוחנית לקבוצה. ירידה בנמל – רק אחרי שהובטח כיסוי מתאים או שהסתיימה הפעילות המחייבת פיקוח.</p>
+</section>
+<section class="page">
+  <div class="strip"><span class="num">05</span><span class="part">חלק ב׳ · עבודה שוטפת</span></div>
+  <h1>אספקה, מחסנים וקצבייה</h1>
+  <p class="sub">מעקב רציף אחר מקור המזון והעברתו</p>
+  <h2>קבלת מוצרים ואחסון</h2><ul><li>לקבל רשימות אספקה מסודרות ולבדוק את כל המוצרים – כולל שמנים, תבלינים, חומרי גלם למאפים ומוצרים מהאספקה הכללית.</li><li>מוצר ללא חותמת כשרות – רק באישור הרב. לבדוק שינויי מוצר, ספק או אריזה.</li><li>המלאי הכשר נשמר בנפרד, גם כשהוא מחולק בין כמה מחסנים. נעילה או חתימה – לפי האפשרות והנוהל.</li><li>לפקח על הוצאת בשר ועופות ולבדוק את מקורם בכל פעם.</li><li>תרומות ומעשרות וטבילת כלים אינם חלק מהשגרה המתוארת כאן; מקרים רלוונטיים ייבדקו עם הרב לפי מקור המזון והבעלות על הציוד.</li></ul><h2>קצבייה – Butchery</h2><ul><li>עמדות, משטחים, סכינים, ציוד חיתוך, הפשרה ומכלים – ייעודיים לכשרות.</li><li>להכיר מדי יום את סוגי החיתוך, המועד והייעוד של הבשר, העופות והדגים; להיות נוכח בהכנה.</li><li>לוודא ניקוי והכשרה מאושרים של ציוד החיתוך והטחינה, והפרדה בין המזון הכשר לכללי.</li><li>בשר שנותר לשימוש עתידי נשמר בעגלה או באזור הכשר, תחת שתי חותמות בהתאם לנוהל.</li><li>לשמור על זיהוי הדגים לאורך כל ההעברה.</li><li>להפריד בין בשר לדגים בבישול ובחימום – סירים ותנורים נפרדים.</li></ul><div class="callout info"><div class="ct">שרשרת הפיקוח</div><div>מחסן ← קצבייה והפשרה ← הכנה ובישול ← הרכבת מנה ← הגשה. בכל שלב מקור המזון וייעודו ידועים למשגיח.</div></div>
+</section>
+<section class="page">
+  <div class="strip"><span class="num">06</span><span class="part">חלק ב׳ · עבודה שוטפת</span></div>
+  <h1>מחלקות המטבח</h1>
+  <p class="sub">מטבח חם, פס קר, מאפייה וקונדיטוריה</p>
+  <h2>מטבח חם ופס קר</h2><ul><li>כל המנות, התוספות, המרקים, הצירים והרטבים מוכנים במערך הכשר בלבד.</li><li>המטבח המרכזי ותנור הבישול <strong>בשריים</strong> – אין לבשל בהם חלב, גם לא בארוחת בוקר.</li><li>בפס הקר משתמשים בכלים מסומנים. רכיבים בשריים או מבושלים מראש – רק כשמקורם, מועדם ומקום הכנתם ידועים.</li><li>עובד ייעודי מכין ירקות עם המשגיח: בדיקת נגיעות וביצים לפי הוראות הרב, כולל אישור ביצים נוזליות.</li></ul><h2>מאפייה – Bakery</h2><ul><li>לתאם מדי יום את שעות הכנת הבצק והפעלת התנור, ובמיוחד פעילות בוקר מוקדמת או חריגה בלילה.</li><li>לפקח על חומרי הגלם, ניפוי הקמח, הפרשת חלה ופת ישראל; להשתמש בעגלה ובציוד כשרים ומסומנים.</li></ul><h2>קונדיטוריה – Pastry</h2><ul><li>לבדוק את כל מרכיבי המתכונים, הפרדת הבצקים, הקרמים, המילויים, הכלים והמקררים.</li><li>לפקח על תהליך העבודה ולא רק על המוצר המוגמר; שלוש עד ארבע ביקורות פתע ביום, לפי הפעילות.</li><li>קינוחים פרווה כברירת מחדל. חלב ישראל ואבקת חלב ישראל – בהכנות חלביות חריגות ומאושרות בלבד.</li><li>מרגרינה וחלב סויה פרווה מאושרים; מוצר ללא חותמת – רק באישור הרב.</li></ul><div class="callout info"><div class="ct">מעבר בין ארוחות</div><div>בסיום הבוקר מפנים את מוצרי החלב ואת הכלים הכחולים, מחזירים גבינות לאחסון ומוודאים שהעמדות מוכנות לארוחה הבשרית.</div></div>
+</section>
+<section class="page">
+  <div class="strip"><span class="num">07</span><span class="part">חלק ב׳ · עבודה שוטפת</span></div>
+  <h1>המסעדה והשירות</h1>
+  <p class="sub">הפרדה, תפריטים, מלצרים ומתכונת הארוחות</p>
+  <h2>הפרדה תפעולית</h2><ul><li>במתחם משותף – שולחנות חיץ ומקומות ספייר, עמדות שירות נפרדות ומניעת מעבר של אוכל לא כשר דרך האזור הכשר.</li><li>מלצרי הכשרות לובשים מדים אחידים השונים ממדי שאר המלצרים בכל ארוחה. אין מעבר בין צוותי השירות באופן הפוגע בהפרדה.</li><li>לבדוק מראש שולחנות, סכו״ם, עמדות נטילת ידיים, מגשים ועמדות מלצרים. עמדות השירות מכילות מזון וכלים כשרים בלבד.</li></ul><h2>תפריטים והגשה</h2><ul><li>התפריט היומי נקבע עם השף על בסיס הסטנדרט של הקבוצה; המשגיח שולט בתפריט ומאשר את פתיחת כל ארוחה.</li><li>לפקח גם על מילוי חוזר, קינוחים, מנות מיוחדות, מנות ילדים ואלרגיות. כל המזון יוצא מהמטבח הכשר בלבד; אלרגיות מתואמות גם עם צוות בטיחות המזון.</li><li>עוגות יום הולדת: הכנה מאושרת, זיהוי, אחסון מפוקח והעברה לאורח בפיקוח.</li><li>משקאות מהבר – לפי אישור; יין מטופל רק בידי הגורמים המורשים. בקשות מיוחדות מופנות ל־Kosher Chef או לאחראי הקבוצה.</li></ul><h2>שירות לנוסעים</h2><p class="">המשגיח משתדל לסייע לאחרים במסגרת שעות הפעילות. אין להביא אוכל חלופי ממטבח כללי. ארוחות חריגות יוכנו ויופרדו לפי הנוהל, וצוות הקבוצה אוכל במסעדה הכשרה. מזון שנשלח לחדר בדרך שאינה בפיקוח המערך – אינו כשר; מנה שהוחזרה נזרקת ומוחלפת במנה חדשה.</p><h2>מתכונת הארוחות</h2><table class=""><colgroup><col style="width:22%"><col style="width:78%"></colgroup><thead><tr><th>ארוחה</th><th>מתכונת</th></tr></thead><tbody><tr><td class="k">בוקר</td><td class="">בופה כשר ייעודי – חלבי ופרווה</td></tr><tr><td class="k">צהריים</td><td class="">בופה כשר ייעודי – בשרי</td></tr><tr><td class="k">שעת תה</td><td class="">בופה כשר ייעודי – פרווה בלבד</td></tr><tr><td class="k">ערב</td><td class="">מסעדה כשרה או מתחם מופרד, לפי גודל הקבוצה</td></tr></tbody></table>
+</section>
+<section class="page">
+  <div class="strip"><span class="num">08</span><span class="part">חלק ב׳ · עבודה שוטפת</span></div>
+  <h1>שטיפת כלים וסימון</h1>
+  <p class="sub">הפרדה לאורך כל מסלול הכלים</p>
+  <div class="callout info"><div class="ct">שני מערכים נפרדים</div><div>שטיפת כלי המסעדה ושטיפת הסירים וכלי המטבח חייבות להיות מופרדות מהמערך הכללי של האונייה.</div></div><h2>מסלול הכלים</h2><table class=""><colgroup><col style="width:22%"><col style="width:78%"></colgroup><thead><tr><th>שלב</th><th>נוהל</th></tr></thead><tbody><tr><td class="k">איסוף</td><td class="">כלים כשרים נאספים בנפרד</td></tr><tr><td class="k">העברה</td><td class="">עגלות מסומנות וייעודיות</td></tr><tr><td class="k">שטיפה</td><td class="">כיורים ומדיחים שהוקצו ואושרו</td></tr><tr><td class="k">אחסון</td><td class="">אזורי אחסון כשרים נפרדים</td></tr><tr><td class="k">החזרה</td><td class="">כל כלי חוזר למערך המתאים לו בלבד</td></tr></tbody></table><h2>שיטת ההפרדה במסעדה</h2><table class=""><colgroup><col style="width:32%"><col style="width:68%"></colgroup><thead><tr><th>כלי</th><th>השיטה שנקבעה</th></tr></thead><tbody><tr><td class="k">מזלגות גדולים</td><td class="">בשרי</td></tr><tr><td class="k">מזלגות קטנים</td><td class="">חלבי / פרווה – בוקר ושעת תה, לפי הנוהל</td></tr><tr><td class="k">צלחות זכוכית</td><td class="">שימוש משותף לפי מדיניות הרב</td></tr><tr><td class="k">כלי קפה מקרמיקה</td><td class="">הפרדה לפי ייעוד</td></tr><tr><td class="k">כלי בישול, מגשים ומכלים</td><td class="">סימון אדום, כחול או ירוק לפי הייעוד</td></tr></tbody></table><p class="note">יש להדריך את עובדי השטיפה והמלצרים על הסימון ולבצע ביקורות במהלך היום. שיטת ההפרדה בכלי זכוכית ובסכו״ם היא מדיניות מקומית הטעונה אישור הרב.</p>
+</section>
+<section class="page">
+  <div class="strip"><span class="num">09</span><span class="part">חלק ג׳ · שבת</span></div>
+  <h1>שבת – המטבח והמסעדה</h1>
+  <p class="sub">הכנה מראש, שמירת חום ופתיחת הארוחות</p>
+  <h2>יום שישי</h2><ul><li>לתאם תפריטים, מקום הסעודות ושעות העבודה עם השף, מנהל המסעדה, מנהל הקבוצה והרב.</li><li>לסיים את כל הבישול והאפייה לפני שבת. <strong>יעד תפעולי: כשעה לפני כניסת שבת</strong>, עם מרווח ביטחון.</li><li>לבדוק את תקינות ארונות שמירת החום, ציוד המים החמים ועמדת הקפה; להכין מזון לכל הסעודות.</li><li>לסמן ולחתום את הציוד והמזון לפי הנוהל; לתדרך עובדים שלא לכבות או לשנות ציוד, ולא לנקות אזור שמירת מזון בניגוד להנחיות.</li><li>במטבח נוסף – לתאם מקום, ציוד, כיסויים מאושרים והעברת מזון מראש.</li><li>להקצות מספיק עמדות נטילת ידיים ולוודא שהמסעדה ערוכה להגעת הקבוצה ללא עומס.</li></ul><h2>שבת ומוצאי שבת</h2><ul><li>לפקח על הגשת הסעודות, הקידוש והסעודה השלישית לפי לוח הזמנים.</li><li>להכין מים חמים מראש במיחם ייעודי שאינו מתמלא בשבת, לפי נוהל הרב וכללי הבטיחות; להכין קפה ותה לשבת מראש ולתאם גם את מוצאי שבת.</li><li>הבדלה בבית הכנסת; להכין ציוד מאושר מראש. במוצאי שבת, ובמיוחד בערב פיצה, פותחים ציוד רק אחרי צאת שבת ותחת הפיקוח הנדרש.</li></ul><div class="callout warn"><div class="ct">בטיחות ותקלות</div><div>בכל תקלה בציוד השבת יש לפנות לצוות האונייה ולרב האחראי. הוראות הבטיחות והחירום של האונייה גוברות על שילוט תפעולי.</div></div>
+</section>
+<section class="page">
+  <div class="strip"><span class="num">10</span><span class="part">חלק ג׳ · שבת</span></div>
+  <h1>שבת – הנוסעים ולוח הזמנים</h1>
+  <p class="sub">חדרים, מעלית שבת, תפילות ותזמון הארוחות</p>
+  <h2>היערכות לנוסעים</h2><ul><li>לחלק נרות LED לכל חדרי הקבוצה ולהודיע שאש גלויה אסורה.</li><li>לתאם עם האונייה גישה לחדרים בשבת בפתרון מאושר בלבד – ללא פגיעה בדלתות אש או במנגנוני בטיחות. לפרסם את מצב הנעילה בפועל ולהנחות לשמור חפצי ערך בכספת.</li><li>לתאם מראש מעלית שבת בשעות פעילות הקבוצה, לברר עלות, לוודא הזמנה ופעולה בפועל, ולפרסם את הקומות והשעות.</li><li>להדפיס ולחלק לוח זמני שבת: תפילות, ארוחות, קידוש והבדלה – לפי מיקום האונייה, שעונה והנחיות הרב.</li></ul><h2>תיאום זמני ארוחות בכל הקרוז</h2><p class="">לתאם עם מנהל הקבוצה, השף, המסעדה ויתר הגורמים את השעות לפי ימי ים וימי טיול: שעות הגעה ויציאה מהנמלים וזמני תפילות. לפרסם לכל הנוסעים שעות שונות או מאוחרות, מיקום הארוחה וסידורי נטילת ידיים, ולוודא שיש מספיק עמדות נטילה כדי למנוע עומס – בפרט בסעודות שבת.</p><h2>שבת בבוקר – שתי חלופות</h2><table class=""><colgroup><col style="width:28%"><col style="width:72%"></colgroup><thead><tr><th>חלופה</th><th>סדר מוצע</th></tr></thead><tbody><tr><td class="k">א׳ – שחרית מוקדמת</td><td class="">תפילת שחרית מוקדמת; ארוחת בוקר פתוחה משעה 08:30 עד 10:30.</td></tr><tr><td class="k">ב׳ – חלוקת הבוקר</td><td class="">ארוחת בוקר 08:00–10:00; שחרית מ־08:00, עם הפסקה מתואמת לארוחה וחזרה לקריאת התורה ולמוסף. קידוש לאחר התפילה, או בסביבות 11:00 לפי התוכנית.</td></tr></tbody></table><p class="note">השעות הן חלופות תכנון ולא שעות קבועות. בכל קרוז בוחרים חלופה מראש עם הרב ומנהל הקבוצה – כולל סדר התפילה, האכילה והקידוש – ומפרסמים אותה בבירור לכל הנוסעים.</p>
+</section>
+<section class="page">
+  <div class="strip"><span class="num">11</span><span class="part">חלק ג׳ · שבת</span></div>
+  <h1>שבת – בית הכנסת</h1>
+  <p class="sub">חדר תפילה, ציוד, מוזיקה והבדלה</p>
+  <h2>הכנת בית הכנסת</h2><ul><li>לשריין מראש חדר תפילה לכל שעות התפילות; לוודא שהחדר פנוי, אין בו פעילות אחרת ולא נשמעת בו מוזיקה.</li><li>להעמיד מחיצה מתאימה ויציבה לכל השבת, כמות כיסאות מספקת ושולחן לקריאת התורה – תוך שמירה על מעברים ויציאות חירום.</li><li>לוודא ספר תורה, בעל קורא שמכיר את הפרשות הנדרשות, סידורים וחומשים, ומקום מאובטח ומכובד לאחסון הציוד.</li><li>לתאם עם צוות האונייה שמירה על סידור האולם לאורך כל השבת, ולבדוק את המקום לפני כניסת שבת.</li></ul><h2>מוזיקה ומתחמי פעילות</h2><p class="">חובה לתאם שלא תושמע מוזיקה במקום סעודת ליל שבת. יש להשתדל שכך יהיה גם בשאר סעודות השבת ובמתחמי הפעילות של הקבוצה, ולוודא את הביצוע מול מנהל המסעדה.</p><h2>הבדלה</h2><p class="">ההבדלה מתקיימת בבית הכנסת. להכין מראש מיץ ענבים או יין מאושר לשימוש הגורם המורשה, גביע, כוסות, בשמים וצלחת. נר הבדלה – רק בהתאם לאישור בטיחות האונייה. לתאם עם סיום התפילה וצאת השבת.</p><div class="callout warn"><div class="ct">בדיקה בפועל – לא בעל פה</div><div>לפני שבת לוודא בעיניים: זמינות חדר התפילה, המחיצה, הכיסאות, הציוד, נרות ה־LED בחדרים, סידור הגישה המאושר ומעלית השבת.</div></div>
+</section>
+<section class="page">
+  <div class="strip"><span class="num">12</span><span class="part">חלק ג׳ · שבת</span></div>
+  <h1>שבת – סדר הארוחות</h1>
+  <p class="sub">היערכות לכל הסעודות ומעבר למוצאי שבת</p>
+  <table class=""><colgroup><col style="width:24%"><col style="width:76%"></colgroup><thead><tr><th>שלב</th><th>נוהל</th></tr></thead><tbody><tr><td class="k">לפני שחרית</td><td class="">מים חמים, קפה ותה שהוכנו מראש בעמדה כשרה בבית הכנסת או בחדר האוכל. אם חדר האוכל פתוח מוקדם – השירות יינתן שם. לפרסם מיקום ושעות.</td></tr><tr><td class="k">ארוחת בוקר</td><td class="">חלות ומיץ ענבים לקידוש – גם אם יש קידוש מרכזי; כוסות, עמדות נטילה, ברכונים, ביצים קשות שהוכנו מראש ומוצרי חלב ישראל מאושרים.</td></tr><tr><td class="k">ליל שבת וצהריים</td><td class="">חלות לכל סעודות השבת; מיץ ענבים, סלטים ומנות שהוכנו מראש בכמות מספקת. לבדוק מיקום הסעודות, כלי ההגשה, ההפרדה ומספר עמדות הנטילה.</td></tr><tr><td class="k">שעת התה</td><td class="">פרווה בלבד. להעמיד לחם או חלות למי שמקיים סעודה שלישית.</td></tr><tr><td class="k">מוצאי שבת</td><td class="">אם נערכת ארוחת פיצה חלבית: לתדרך את כל העובדים, לסמן ולהפריד כלי מנות קרות, צלחות, כלי פיצה, קינוחים וסכו״ם. כלי זכוכית – לפי הנוהל המאושר.</td></tr></tbody></table><h2>הכנה וסגירה לפני שבת</h2><p class="">כל המנות החמות חייבות להיות מבושלות מראש, וגם המאפים וההכנות לסעודות יושלמו לפני שבת. יש לוודא שמירת חום וקירור בטוחים, חתימות וציוד מים חמים – בהתאם להנחיות הרב והאונייה.</p><div class="callout warn"><div class="ct">מוצאי שבת</div><div>אין להתחיל בישול או אפייה לפני צאת שבת. כל הפעלת ציוד או מעבר לארוחה חלבית ייעשו לפי הנוהל המאושר ובפיקוח המשגיח.</div></div>
+</section>
+<section class="page">
+  <div class="strip"><span class="num">13</span><span class="part">חלק ד׳ · בקרה וסיום</span></div>
+  <h1>תפריטים ושירותים מיוחדים</h1>
+  <p class="sub">סטנדרט גמיש, בקרה ותיאום מראש</p>
+  <h2>ניהול תפריטים</h2><ul><li>לבנות תפריטים עם השף לפי מלאי, יכולת האונייה ומספר הנוסעים; לוודא התאמה בין גרסת השף לתפריט המוצג לנוסעים.</li><li>לתאם ארוחות ליום העלייה, יום הירידה וימי טיול לפי לוח הקבוצה. לוודא זמינות מנות ילדים ודרישות מיוחדות במסגרת המטבח הכשר בלבד.</li><li>לבדוק שמנות בשריות, רטבים וקינוחים עומדים במדיניות הכשרות; להפריד בין מגשי בשר ודגים בבופה.</li></ul><h2>שירותים מיוחדים</h2><table class=""><colgroup><col style="width:26%"><col style="width:74%"></colgroup><thead><tr><th>שירות</th><th>תיאום</th></tr></thead><tbody><tr><td class="k">קפה בארוחת בוקר</td><td class="">במידת האפשר, לתאם חלב ישראל בבר הסמוך וקפה חלבי. לבדוק מראש את מכונת הקפה ומקציף החלב לפי הוראות הרב. בשעת התה – חלב סויה מאושר.</td></tr><tr><td class="k">טפניאקי / ערב גריל</td><td class="">אפשרי לפי זמינות האונייה ובאישור מראש של מקום, ציוד, תפריט ופיקוח. טפניאקי כרוך בתשלום נוסף.</td></tr><tr><td class="k">שירות יין בתשלום</td><td class="">באחריות הנהלת הקבוצה והצוות הבוגר המורשה בלבד, בהתאם לחוק ולנוהל הכשרות.</td></tr></tbody></table><h2>מסמכי תפריט היסטוריים</h2><p class="note">הקובץ Menu Kosher Master, תפריטי Favolosa משנים 2024–2025 ותמונות התפריטים משמשים חומר ייחוס בלבד. אין לאמץ שעות, כמויות או רכיבים ללא התאמה ואישור. מאגר התפריטים המלא יישאר מסמך נפרד; סטנדרט מינימום סופי טרם נקבע.</p>
+</section>
+<section class="page">
+  <div class="strip"><span class="num">14</span><span class="part">חלק ד׳ · בקרה וסיום</span></div>
+  <h1>בקרה, הדרכת צוות וסיום הקרוז</h1>
+  <p class="sub">כללי עבודה, דיווח ונושאים שטרם נסגרו</p>
+  <h2>הדרכה ובקרה</h2><ul><li>הדרכה חובה בתחילת הקרוז לכל המחלקות, והמשך תדרוך לפי הצורך. לעודד שאלות ודיווח מיידי.</li><li>בכל ספק – לעצור את הפעולה, למנוע שימוש במזון או בציוד עד בירור, ולפנות לרב בהתאם לסמכויות. אין לקבוע פסיקות פרטניות בחוברת.</li><li>לחלק לכל מחלקה את כרטיס ההדרכה שלה (נספח ה) ולתלות את השלט לצוות (נספח ד) בכל עמדה כשרה.</li></ul><h2>סיום הקרוז</h2><ul><li>לתאם סגירה מלאה של המטבח: החזרת ציוד, אחסון, הסרת שילוט וחותמות בפיקוח.</li><li>להכין עם מנהל הקבוצה דוח מסכם: מה עבד, תקלות, פערי ציוד ואספקה, והמלצות לקרוז הבא.</li><li>לעדכן את החוברת ואת רשימות הביקורת לפי הלקחים.</li></ul><h2>נקודות פתוחות לפני אישור סופי</h2><table class=""><colgroup><col style="width:70%"><col style="width:30%"></colgroup><thead><tr><th>נושא</th><th>סטטוס</th></tr></thead><tbody><tr><td class="k">תפריטי מינימום</td><td class="open">טרם נקבע</td></tr><tr><td class="k">רשימת הכשרים ומוצרים מאושרים</td><td class="open">טרם נקבע</td></tr><tr><td class="k">שיטות הכשרה לכל ציוד</td><td class="open">טרם נקבע</td></tr><tr><td class="k">מדיניות פירות וירקות מדויקת</td><td class="open">טרם נקבע</td></tr><tr><td class="k">חריגים חלביים; סכו״ם וכלי זכוכית</td><td class="open">טרם נקבע</td></tr><tr><td class="k">מזון אישי; נהלי שבת וחגים; מענה לתקלות</td><td class="open">טרם נקבע</td></tr></tbody></table><p class="note">התוכן מבוסס על הנהלים שנמסרו ואינו מהווה פסק הלכה.</p>
+</section>
+<section class="page">
+  <div class="strip"><span class="num">נספח א</span><span class="part">נספחים</span></div>
+  <h1>רשימות ביקורת למשגיח</h1>
+  <p class="sub">להדפסה, לסימון ולתיוק – לכל יום ולכל שבת</p>
+  <div class="two"><div><h2>בדיקה יומית</h2><ul class="check"><li>הגעה לפני פתיחת המטבח ובדיקת חותמות</li><li>בדיקת ציוד, כלים והפעלת ציוד הבישול</li><li>תיאום תפריט ותוכנית העבודה עם השף</li><li>פיקוח על מחסנים, קצבייה ומקור המזון</li><li>בדיקת הפס הקר, המאפייה והקונדיטוריה</li><li>בדיקת כל ארוחה לפני פתיחתה ובמהלכה</li><li>בדיקת שטיפה והפרדת כלים</li><li>סגירת המטבח, אחסון וחתימה</li></ul></div><div><h2>בדיקה לפני שבת</h2><ul class="check"><li>אישור זמני שבת, תפילות וארוחות והפצתם</li><li>תיאום מיקום הסעודות ועמדות נטילת ידיים</li><li>חלוקת נרות LED ותיאום גישה לחדרים</li><li>הזמנה ופעולה של מעלית שבת בשעות שנקבעו</li><li>סיום בישול בזמן; בדיקת חימום ומים חמים</li><li>הדרכת צוות, שילוט, סימון וחתימות</li><li>בית כנסת: מחיצה, כיסאות, בעל קורא, שקט</li><li>חלות ומיץ ענבים, שתייה לפני שחרית, לחם לשעת התה</li><li>הבדלה: ציוד מלא; תדרוך לארוחה חלבית אם נדרש</li></ul></div></div><div class="sign"><div class="fill "><span>תאריך</span><span class="line"></span></div><div class="fill "><span>שם המשגיח</span><span class="line"></span></div><div class="fill "><span>חתימה</span><span class="line"></span></div></div><h2>הערות</h2><div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+</section>
+<section class="page">
+  <div class="strip"><span class="num">נספח ב</span><span class="part">נספחים</span></div>
+  <h1>דרישות מקדימות לאונייה</h1>
+  <p class="sub">להעברה לצוות האונייה | English</p>
+  <div class="en" dir="ltr" lang="en"><h2 class="en-title">PRE-CRUISE COORDINATION CHECKLIST</h2><p class="en-lead">Kosher group requirements to be confirmed with the cruise line before embarkation.</p><div class="en-item"><h3>1. Dining &amp; service</h3><p>Separate kosher dining area, buffer tables where needed, dedicated waiter stations and separate food transfer routes. Distinct uniforms for kosher waiters.</p></div><div class="en-item"><h3>2. Galley &amp; equipment</h3><p>Dedicated, approved cooking, cold preparation, bakery, pastry, butchery, storage, refrigeration and dishwashing facilities. Equipment and staffing appropriate to group size.</p></div><div class="en-item"><h3>3. Preparation before embarkation</h3><p>Early access for the kosher team. Thorough cleaning and 24 hours without use for equipment intended for kashering, subject to the approved plan.</p></div><div class="en-item"><h3>4. Ingredients &amp; menus</h3><p>Ingredients approved by the kosher team, including sufficient pareve margarine and soy milk. Daily menus coordinated with the Kosher Chef.</p></div><div class="en-item"><h3>5. Shabbat arrangements</h3><p>Hot holding and hot water equipment; reserved prayer room with partition and sufficient chairs; no music during prayers and Friday dinner; approved cabin access and LED candles; paid Shabbat elevator at agreed times.</p></div><div class="en-item"><h3>6. Special services</h3><p>Approved Chalav Yisrael coffee service at breakfast, if available. Paid kosher teppanyaki arranged in advance, if requested.</p></div><div class="en-item"><h3>7. Communication</h3><p>Relevant department contacts and meal times for sea days, port days and Shabbat. Any question must be referred to the Kosher Chef.</p></div><div class="en-fill"><div class="fill"><span>Ship</span><span class="line"></span></div><div class="fill"><span>Sailing dates</span><span class="line"></span></div><div class="fill"><span>Group size</span><span class="line"></span></div><div class="fill"><span>Ship contact</span><span class="line"></span></div><div class="fill"><span>Confirmed by (ship)</span><span class="line"></span></div><div class="fill"><span>Date</span><span class="line"></span></div></div></div>
+</section>
+<section class="page">
+  <div class="strip"><span class="num">נספח ג</span><span class="part">נספחים</span></div>
+  <h1>טופס תיאום זמני פעילות</h1>
+  <p class="sub">למילוי לפי מסלול ההפלגה, בשיתוף מנהל הקבוצה והאונייה</p>
+  <div class="callout info"><div class="ct">התכנון משתנה בכל קרוז</div><div>ימי ים, ימי טיול ושבת מחייבים התאמה לשעות האונייה, לתפילות ולפעילות הקבוצה. מפרסמים לנוסעים רק שעות שאושרו.</div></div><div class="fill wide"><span>אונייה / מסלול</span><span class="line"></span></div><table class="form"><colgroup><col style="width:28%"><col style="width:24%"><col style="width:24%"><col style="width:24%"></colgroup><thead><tr><th>פעילות</th><th>יום ים</th><th>יום טיול</th><th>שבת</th></tr></thead><tbody><tr><td class="k">ארוחת בוקר</td><td></td><td></td><td></td></tr><tr><td class="k">ארוחת צהריים</td><td></td><td></td><td></td></tr><tr><td class="k">שעת תה</td><td></td><td></td><td></td></tr><tr><td class="k">ארוחת ערב</td><td></td><td></td><td></td></tr><tr><td class="k">תפילות / קידוש</td><td></td><td></td><td></td></tr></tbody></table><h2>פרטי תיאום לשבת</h2><div class="fill wide"><span>מקום סעודת ליל שבת</span><span class="line"></span></div><div class="fill wide"><span>מקום סעודת שבת וקידוש</span><span class="line"></span></div><div class="fill wide"><span>מספר עמדות נטילת ידיים ומיקומן</span><span class="line"></span></div><div class="fill wide"><span>שעות פעילות מעלית שבת וקומות</span><span class="line"></span></div><div class="fill wide"><span>כניסת שבת / צאת שבת</span><span class="line"></span></div><div class="fill wide"><span>חלופת שחרית שנבחרה ואושרה (א׳ / ב׳)</span><span class="line"></span></div><div class="fill wide"><span>מועד הפצת לוח הזמנים לנוסעים</span><span class="line"></span></div><div class="fill wide"><span>מיקום ושעות שתייה חמה לפני שחרית</span><span class="line"></span></div><div class="sign"><div class="fill "><span>אישור מנהל הקבוצה</span><span class="line"></span></div><div class="fill "><span>אישור הגורמים באונייה</span><span class="line"></span></div><div class="fill "><span>תאריך</span><span class="line"></span></div></div>
+</section>
+<section class="page poster-page">
+  <div class="strip"><span class="num">נספח ד</span><span class="part">נספחים · שלט לתלייה בכל עמדה כשרה</span></div>
+  <div class="poster" dir="ltr" lang="en">
+    <div class="p-top">KOSHER AREA</div>
+    <div class="p-title">STOP &amp; ASK<br>THE KOSHER CHEF</div>
+    <ol>
+      <li>All food must come from the approved kosher kitchen.</li>
+      <li>Never mix meat and dairy.</li>
+      <li>Use only approved products and equipment.</li>
+      <li>Do not start cooking without kosher supervision.</li>
+      <li>Keep kosher service and dishwashing separate.</li>
+      <li>Any question? Ask the Kosher Chef <u>before</u> acting.</li>
+    </ol>
+    <div class="p-codes">
+      <span class="meat">RED = MEAT</span><span class="dairy">BLUE = DAIRY</span><span class="pareve">GREEN = PAREVE</span>
+    </div>
+    <div class="p-bottom">NO APPROVAL – NO SERVICE</div>
+  </div>
+</section>
+<section class="page card">
+  <div class="strip"><span class="num">נספח ה · 1/9</span><span class="part">כרטיס הדרכה לצוות האונייה</span></div>
+  <div class="card-head">
+    <h1>כללי יסוד – לכל העובדים</h1>
+    <div class="en-h" dir="ltr">GENERAL RULES – ALL STAFF</div>
+  </div>
+  <ol class="rules"><li><span class="n">01</span><div><div class="he">בכל שאלה, ספק או בקשת אורח – עצרו ושאלו את השף הכשר לפני כל פעולה. אין לאלתר.</div><div class="en-r" dir="ltr" lang="en">For any question, doubt or guest request, stop and ask the Kosher Chef before acting. Never improvise.</div></div></li><li><span class="n">02</span><div><div class="he">כל המזון לקבוצה מגיע רק מהמטבח הכשר או מעמדה כשרה מאושרת. אין להביא אוכל ממטבח, בופה או מסעדה אחרים.</div><div class="en-r" dir="ltr" lang="en">All food for the group must come from the kosher galley or approved kosher stations. Never bring food from other galleys, buffets or restaurants.</div></div></li><li><span class="n">03</span><div><div class="he">כל מוצר, שמן, תבלין, רוטב או תוספת חייב להיות מאושר. אין להחליף מוצר או לשנות מתכון ללא אישור.</div><div class="en-r" dir="ltr" lang="en">Every ingredient, oil, seasoning, sauce and garnish must be approved. Do not substitute products or change recipes without approval.</div></div></li><li><span class="n">04</span><div><div class="he">אין לערבב בשר וחלב. מוצרי חלב – רק באישור ובמסגרת חלב ישראל ואבקת חלב ישראל.</div><div class="en-r" dir="ltr" lang="en">Never mix meat and dairy. Use only approved Chalav Yisrael milk and milk powder products.</div></div></li><li><span class="n">05</span><div><div class="he">אדום – בשרי; כחול – חלבי; ירוק – פרווה. אין להעביר כלים או ציוד בין עמדות ללא אישור.</div><div class="en-r" dir="ltr" lang="en">RED = MEAT; BLUE = DAIRY; GREEN = PAREVE (neither meat nor dairy). Never move tools between stations without approval.</div></div></li><li><span class="n">06</span><div><div class="he">אם התגלתה טעות – הפסיקו את השימוש במוצר או בציוד ודווחו מיד לשף הכשר.</div><div class="en-r" dir="ltr" lang="en">If a mistake occurs, stop using the affected food or equipment and report it immediately to the Kosher Chef.</div></div></li></ol>
+  <div class="card-foot"><span dir="ltr">ALWAYS ASK THE KOSHER CHEF</span><span>בכל ספק – שאלו את השף הכשר</span></div>
+</section>
+<section class="page card">
+  <div class="strip"><span class="num">נספח ה · 2/9</span><span class="part">כרטיס הדרכה לצוות האונייה</span></div>
+  <div class="card-head">
+    <h1>מטבח חם ובישול</h1>
+    <div class="en-h" dir="ltr">HOT GALLEY &amp; COOKING</div>
+  </div>
+  <ol class="rules"><li><span class="n">01</span><div><div class="he">אין להתחיל בישול או להפעיל מחדש ציוד בישול לפני הגעת השף הכשר ואישורו.</div><div class="en-r" dir="ltr" lang="en">Do not start cooking or restart cooking equipment before the Kosher Chef arrives and authorizes it.</div></div></li><li><span class="n">02</span><div><div class="he">לאחר הפסקה – המתינו להוראות השף הכשר לפני חידוש העבודה.</div><div class="en-r" dir="ltr" lang="en">After every break, wait for the Kosher Chef&#x27;s instructions before resuming cooking.</div></div></li><li><span class="n">03</span><div><div class="he">כל המנות, הפסטות, הפירה, המרקים, הצירים והרטבים יוכנו בנפרד במטבח הכשר. אין להשתמש באוכל או במי בישול ממטבח אחר.</div><div class="en-r" dir="ltr" lang="en">Prepare all dishes, pasta, mashed potatoes, soups, stocks and sauces separately in the kosher galley. Never use food or cooking water from another galley.</div></div></li><li><span class="n">04</span><div><div class="he">המטבח המרכזי ותנורו בשריים; אין לבשל בהם חלב, גם בארוחת בוקר. אין להוסיף חלב, חמאה, גבינה או שמנת למנות בשריות.</div><div class="en-r" dir="ltr" lang="en">The main kosher galley and oven are meat-designated. Do not cook dairy there, even at breakfast. No milk, butter, cheese or cream in meat dishes.</div></div></li><li><span class="n">05</span><div><div class="he">דגים ובשר מבושלים ומחוממים בנפרד, בסירים ובתנורים נפרדים שהוקצו לכך.</div><div class="en-r" dir="ltr" lang="en">Cook and heat fish and meat separately, using separate designated pots and ovens.</div></div></li><li><span class="n">06</span><div><div class="he">אין להשתמש בציוד שלא סומן ואושר. גם הכנת אוכל אישי לעובדים מחייבת פיקוח.</div><div class="en-r" dir="ltr" lang="en">Never use unapproved or unmarked equipment. Staff meals prepared in the kosher galley also require supervision.</div></div></li></ol>
+  <div class="card-foot"><span dir="ltr">ALWAYS ASK THE KOSHER CHEF</span><span>בכל ספק – שאלו את השף הכשר</span></div>
+</section>
+<section class="page card">
+  <div class="strip"><span class="num">נספח ה · 3/9</span><span class="part">כרטיס הדרכה לצוות האונייה</span></div>
+  <div class="card-head">
+    <h1>מחסנים וקצבייה</h1>
+    <div class="en-h" dir="ltr">STORES &amp; BUTCHERY</div>
+  </div>
+  <ol class="rules"><li><span class="n">01</span><div><div class="he">את כל האספקה הכשרה שומרים בנפרד, ומשתמשים רק במקררים, בעגלות ובמכלים שהוקצו לה.</div><div class="en-r" dir="ltr" lang="en">Keep kosher supplies separate. Use only designated storage areas, refrigerators, trolleys and containers.</div></div></li><li><span class="n">02</span><div><div class="he">אין לפתוח אריזה חתומה או להוציא בשר, עופות ודגים ללא אישור השף הכשר.</div><div class="en-r" dir="ltr" lang="en">Do not open sealed packages or remove meat, poultry or fish without the Kosher Chef&#x27;s approval.</div></div></li><li><span class="n">03</span><div><div class="he">מתאמים עם השף הכשר בכל יום מה נחתך, לאיזו מנה ומתי. החיתוך – בפיקוח בלבד.</div><div class="en-r" dir="ltr" lang="en">Coordinate daily cuts, intended dishes and timing with the Kosher Chef. Cutting must be supervised.</div></div></li><li><span class="n">04</span><div><div class="he">השתמשו במשטחים, סכינים, מכונות ומכלי הפשרה ייעודיים שאושרו ונוקו לפי ההוראות.</div><div class="en-r" dir="ltr" lang="en">Use designated approved worktops, knives, machines and thawing containers, cleaned as instructed.</div></div></li><li><span class="n">05</span><div><div class="he">אין לערבב מזון כשר עם מזון כללי. שמרו על זיהוי הדגים והבשר לאורך כל ההעברה.</div><div class="en-r" dir="ltr" lang="en">Never mix kosher and general food. Maintain identification of fish and meat throughout transfer.</div></div></li><li><span class="n">06</span><div><div class="he">שאריות בשר לשימוש נוסף יישמרו באזור הכשר תחת שתי חותמות, לפי הוראות השף הכשר. אין להסיר חותמות.</div><div class="en-r" dir="ltr" lang="en">Store remaining meat in the designated kosher area with two seals as instructed by the Kosher Chef. Do not remove seals.</div></div></li></ol>
+  <div class="card-foot"><span dir="ltr">ALWAYS ASK THE KOSHER CHEF</span><span>בכל ספק – שאלו את השף הכשר</span></div>
+</section>
+<section class="page card">
+  <div class="strip"><span class="num">נספח ה · 4/9</span><span class="part">כרטיס הדרכה לצוות האונייה</span></div>
+  <div class="card-head">
+    <h1>פס קר וארוחת בוקר</h1>
+    <div class="en-h" dir="ltr">COLD GALLEY &amp; BREAKFAST</div>
+  </div>
+  <ol class="rules"><li><span class="n">01</span><div><div class="he">השתמשו רק בירקות ובפירות שנבדקו ואושרו בידי השף הכשר. אין להתחיל בהכנה לפני אישור.</div><div class="en-r" dir="ltr" lang="en">Use only vegetables and fruit checked and approved by the Kosher Chef. Do not start preparation before approval.</div></div></li><li><span class="n">02</span><div><div class="he">ביצים נבדקות לפי הוראות השף הכשר. אין להשתמש בביצים נוזליות או במוצרים חדשים ללא אישור.</div><div class="en-r" dir="ltr" lang="en">Check eggs as instructed by the Kosher Chef. Do not use liquid eggs or new products without approval.</div></div></li><li><span class="n">03</span><div><div class="he">רכיבי בשר או דגים במנות קרות חייבים להגיע ממערך הכשרות וממקור ידוע לשף הכשר.</div><div class="en-r" dir="ltr" lang="en">Meat or fish in cold dishes must come from the kosher operation and have a source known to the Kosher Chef.</div></div></li><li><span class="n">04</span><div><div class="he">מכלי ירקות ופירות פרווה מסומנים בירוק; כלי גבינות וחלב מסומנים בכחול.</div><div class="en-r" dir="ltr" lang="en">Use GREEN containers for pareve vegetables and fruit; BLUE utensils and trays for dairy and cheese.</div></div></li><li><span class="n">05</span><div><div class="he">בסיום ארוחת הבוקר פנו את כל מוצרי החלב והכלים הכחולים, והחזירו גבינות לאחסון הייעודי.</div><div class="en-r" dir="ltr" lang="en">After breakfast, remove all dairy products and BLUE utensils; return cheese to designated storage.</div></div></li><li><span class="n">06</span><div><div class="he">אין להתחיל הכנות לארוחה בשרית לפני שהעמדה נבדקה ואושרה.</div><div class="en-r" dir="ltr" lang="en">Do not begin meat meal preparation until the station has been checked and approved.</div></div></li></ol>
+  <div class="card-foot"><span dir="ltr">ALWAYS ASK THE KOSHER CHEF</span><span>בכל ספק – שאלו את השף הכשר</span></div>
+</section>
+<section class="page card">
+  <div class="strip"><span class="num">נספח ה · 5/9</span><span class="part">כרטיס הדרכה לצוות האונייה</span></div>
+  <div class="card-head">
+    <h1>מאפייה וקונדיטוריה</h1>
+    <div class="en-h" dir="ltr">BAKERY &amp; PASTRY</div>
+  </div>
+  <ol class="rules"><li><span class="n">01</span><div><div class="he">תאמו מדי יום את זמני הכנת הבצק, פתיחת המאפייה והפעלת התנורים עם השף הכשר.</div><div class="en-r" dir="ltr" lang="en">Coordinate dough preparation, bakery opening and oven start times daily with the Kosher Chef.</div></div></li><li><span class="n">02</span><div><div class="he">אין להתחיל עבודה המחייבת השגחה ללא אישור. ניפוי קמח והפרשת חלה – לפי הוראות השף הכשר.</div><div class="en-r" dir="ltr" lang="en">Do not start work requiring supervision without approval. Follow the Kosher Chef&#x27;s flour-sifting and challah instructions.</div></div></li><li><span class="n">03</span><div><div class="he">השתמשו רק בתנור, במגשים, בכלים ובעגלות הכשרים שהוקצו לעמדה.</div><div class="en-r" dir="ltr" lang="en">Use only the designated kosher oven, trays, utensils and trolleys.</div></div></li><li><span class="n">04</span><div><div class="he">כל מרכיבי המתכונים, הקרמים, המילויים, חומרי השימון והקישוטים מחייבים אישור.</div><div class="en-r" dir="ltr" lang="en">All recipe ingredients, creams, fillings, greasing products and decorations require approval.</div></div></li><li><span class="n">05</span><div><div class="he">כל הקינוחים פרווה, למעט חריג חלבי שאושר מראש. השתמשו במרגרינה ובחלב סויה פרווה מאושרים.</div><div class="en-r" dir="ltr" lang="en">All desserts must be pareve unless a dairy exception is specifically approved. Use approved pareve margarine and soy milk.</div></div></li><li><span class="n">06</span><div><div class="he">הפרידו וסמנו בצקים, מוצרים מוכנים, מגשים ומכלים; אחסנו רק באזור הכשר. עוגות מיוחדות מועברות בפיקוח.</div><div class="en-r" dir="ltr" lang="en">Separate and label dough, finished products, trays and containers. Store in the kosher area only. Special cakes must be transferred under supervision.</div></div></li></ol>
+  <div class="card-foot"><span dir="ltr">ALWAYS ASK THE KOSHER CHEF</span><span>בכל ספק – שאלו את השף הכשר</span></div>
+</section>
+<section class="page card">
+  <div class="strip"><span class="num">נספח ה · 6/9</span><span class="part">כרטיס הדרכה לצוות האונייה</span></div>
+  <div class="card-head">
+    <h1>מלצרים ומסעדה</h1>
+    <div class="en-h" dir="ltr">WAITERS &amp; RESTAURANT</div>
+  </div>
+  <ol class="rules"><li><span class="n">01</span><div><div class="he">לבשו את המדים הייעודיים לקבוצה הכשרה; עבדו רק במתחם ובעמדת השירות שהוקצו לכם.</div><div class="en-r" dir="ltr" lang="en">Wear the designated kosher-team uniform. Work only in your assigned dining area and service station.</div></div></li><li><span class="n">02</span><div><div class="he">אין להעביר אוכל כללי דרך המתחם הכשר או להשתמש בעמדות שירות משותפות.</div><div class="en-r" dir="ltr" lang="en">Never carry general food through the kosher area or use shared waiter stations.</div></div></li><li><span class="n">03</span><div><div class="he">כל אוכל, לחם, רטבים, תוספות וקינוחים מגיעים מהעמדה הכשרה. כל בקשה מיוחדת מועברת לשף הכשר.</div><div class="en-r" dir="ltr" lang="en">All food, bread, sauces, sides and desserts come from the kosher station. Refer every special request to the Kosher Chef.</div></div></li><li><span class="n">04</span><div><div class="he">אין לפתוח ארוחה לפני בדיקת השף הכשר. מגשי בשר ודגים יופרדו גם בבופה.</div><div class="en-r" dir="ltr" lang="en">Do not open meal service before the Kosher Chef checks it. Keep fish and meat trays apart on the buffet.</div></div></li><li><span class="n">05</span><div><div class="he">מזלגות גדולים – לבשרי; קטנים – לבוקר ולשעת התה, לפי ההדרכה. כלי זכוכית וקרמיקה – לפי ההוראות.</div><div class="en-r" dir="ltr" lang="en">Large forks for meat service; small forks for breakfast and tea time as instructed. Follow the glassware and ceramic rules.</div></div></li><li><span class="n">06</span><div><div class="he">אין לטפל ביין באופן עצמאי; בקשות מופנות לגורם המורשה. מנה שהוחזרה – תיזרק ותוחלף במנה חדשה.</div><div class="en-r" dir="ltr" lang="en">Do not handle wine independently; refer requests to authorized staff. Discard returned dishes and request a fresh replacement.</div></div></li></ol>
+  <div class="card-foot"><span dir="ltr">ALWAYS ASK THE KOSHER CHEF</span><span>בכל ספק – שאלו את השף הכשר</span></div>
+</section>
+<section class="page card">
+  <div class="strip"><span class="num">נספח ה · 7/9</span><span class="part">כרטיס הדרכה לצוות האונייה</span></div>
+  <div class="card-head">
+    <h1>שטיפת כלים וניקיון</h1>
+    <div class="en-h" dir="ltr">DISHWASHING &amp; STEWARDING</div>
+  </div>
+  <ol class="rules"><li><span class="n">01</span><div><div class="he">כלי מסעדה כשרים וכלי מטבח כשרים נשטפים בנפרד מהכלים הכלליים, בעמדות שהוקצו לכך.</div><div class="en-r" dir="ltr" lang="en">Kosher restaurant utensils and kosher galley equipment must be washed separately from general items, in designated stations.</div></div></li><li><span class="n">02</span><div><div class="he">השתמשו רק בכיורים, במדיחים ובעגלות שאושרו לשטיפה הכשרה.</div><div class="en-r" dir="ltr" lang="en">Use only sinks, dishwashers and trolleys approved for kosher washing.</div></div></li><li><span class="n">03</span><div><div class="he">שמרו על ההפרדה בין אדום, כחול וירוק באיסוף, בשטיפה, בהעברה ובאחסון.</div><div class="en-r" dir="ltr" lang="en">Keep RED, BLUE and GREEN items separate during collection, washing, transport and storage.</div></div></li><li><span class="n">04</span><div><div class="he">החזירו כל כלי נקי לאזור האחסון הכשר המתאים לו בלבד.</div><div class="en-r" dir="ltr" lang="en">Return each clean item only to its designated kosher storage area.</div></div></li><li><span class="n">05</span><div><div class="he">אין להשתמש בציוד כשר לניקיון או לעבודה כללית; אין להזיז שילוט או להסיר חותמות.</div><div class="en-r" dir="ltr" lang="en">Do not use kosher equipment for general operations. Do not move signs or remove seals.</div></div></li><li><span class="n">06</span><div><div class="he">ציוד שהתערבב או שיש בו ספק – יוצא משימוש עד בירור עם השף הכשר.</div><div class="en-r" dir="ltr" lang="en">Remove any mixed or questionable equipment from service until cleared by the Kosher Chef.</div></div></li></ol>
+  <div class="card-foot"><span dir="ltr">ALWAYS ASK THE KOSHER CHEF</span><span>בכל ספק – שאלו את השף הכשר</span></div>
+</section>
+<section class="page card">
+  <div class="strip"><span class="num">נספח ה · 8/9</span><span class="part">כרטיס הדרכה לצוות האונייה</span></div>
+  <div class="card-head">
+    <h1>שבת ומוצאי שבת</h1>
+    <div class="en-h" dir="ltr">SHABBAT &amp; SATURDAY NIGHT</div>
+  </div>
+  <ol class="rules"><li><span class="n">01</span><div><div class="he">כל הבישול, האפייה והמנות החמות לשבת מוכנים לפני שבת, עד השעה שתואמה עם השף הכשר.</div><div class="en-r" dir="ltr" lang="en">Complete all cooking, baking and hot dishes for Shabbat before the agreed deadline.</div></div></li><li><span class="n">02</span><div><div class="he">אין לכבות או לשנות את ציוד שמירת החום והמים החמים, ואין לפתוח חותמות ללא אישור. אין לנקות אזור שמירת מזון בניגוד להנחיות.</div><div class="en-r" dir="ltr" lang="en">Do not switch off or adjust designated hot holding or hot water equipment, or open seals without approval. Do not clean food holding areas contrary to instructions.</div></div></li><li><span class="n">03</span><div><div class="he">אין למלא מחדש את המיחם המיועד לשבת. במקרה חירום – פעלו לפי כללי הבטיחות של האונייה.</div><div class="en-r" dir="ltr" lang="en">Do not refill the designated Shabbat urn. In emergencies, follow ship safety procedures.</div></div></li><li><span class="n">04</span><div><div class="he">הכינו מראש שתייה חמה, חלות ומיץ ענבים לבוקר שבת, ולחם לשעת התה – לפי התוכנית.</div><div class="en-r" dir="ltr" lang="en">Prepare the approved hot drink service, challah and grape juice for Saturday breakfast, and bread for tea time in advance as planned.</div></div></li><li><span class="n">05</span><div><div class="he">אין לחדש בישול ואפייה לפני צאת השבת ואישור השף הכשר.</div><div class="en-r" dir="ltr" lang="en">Do not restart cooking or baking until Shabbat ends and the Kosher Chef authorizes it.</div></div></li><li><span class="n">06</span><div><div class="he">בארוחת פיצה חלבית – יש לתדרך את כל הצוות ולהשתמש במערך החלבי בכל שלבי ההגשה והשטיפה.</div><div class="en-r" dir="ltr" lang="en">For a dairy pizza dinner, brief all staff and use the designated dairy setup throughout service and dishwashing.</div></div></li></ol>
+  <div class="card-foot"><span dir="ltr">ALWAYS ASK THE KOSHER CHEF</span><span>בכל ספק – שאלו את השף הכשר</span></div>
+</section>
+<section class="page card">
+  <div class="strip"><span class="num">נספח ה · 9/9</span><span class="part">כרטיס הדרכה לצוות האונייה</span></div>
+  <div class="card-head">
+    <h1>שירות קפה ובקרת ארוחות</h1>
+    <div class="en-h" dir="ltr">COFFEE SERVICE &amp; MEAL CONTROL</div>
+  </div>
+  <ol class="rules"><li><span class="n">01</span><div><div class="he">בבוקר, שירות קפה עם חלב ישראל בבר אפשרי רק לאחר אישור השף הכשר לציוד ולמוצרים.</div><div class="en-r" dir="ltr" lang="en">At breakfast, Chalav Yisrael coffee service at the bar is permitted only after the Kosher Chef approves the equipment and products.</div></div></li><li><span class="n">02</span><div><div class="he">שעת התה – פרווה בלבד; השתמשו בחלב סויה ובמאפים מאושרים.</div><div class="en-r" dir="ltr" lang="en">Tea time is pareve only. Use approved soy milk and pastries.</div></div></li><li><span class="n">03</span><div><div class="he">כל מנה מיוחדת, לרבות לילדים ולצרכים תזונתיים, מגיעה רק ממערך הכשרות. אלרגיות מתואמות עם צוות בטיחות המזון.</div><div class="en-r" dir="ltr" lang="en">All special meals, including children&#x27;s meals and dietary requests, must come from the kosher operation. Coordinate allergies with the food safety team.</div></div></li><li><span class="n">04</span><div><div class="he">עוגות יום הולדת נשמרות מסומנות ובנפרד, ומועברות לאורח בפיקוח.</div><div class="en-r" dir="ltr" lang="en">Keep birthday cakes labeled and separate; transfer them to the guest under supervision.</div></div></li><li><span class="n">05</span><div><div class="he">פועלים לפי התפריט העדכני שאושר. אין לשנות מנה או להשלים מזון מהמערך הכללי.</div><div class="en-r" dir="ltr" lang="en">Follow the current approved menu. Never change a dish or replenish food from general operations.</div></div></li><li><span class="n">06</span><div><div class="he">תאמו את מיקום ושעות הארוחות עם מנהל המסעדה והשף הכשר. אין להתחיל שירות במועד או במקום שלא אושרו.</div><div class="en-r" dir="ltr" lang="en">Coordinate meal locations and times with the Restaurant Manager and Kosher Chef. Do not begin service at an unapproved time or location.</div></div></li></ol>
+  <div class="card-foot"><span dir="ltr">ALWAYS ASK THE KOSHER CHEF</span><span>בכל ספק – שאלו את השף הכשר</span></div>
+</section></body></html>
