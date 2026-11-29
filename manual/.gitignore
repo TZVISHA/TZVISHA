@@ -1,4 +1,5 @@
 *.html
 tmp.pdf
 wip*
+*_test*
 __pycache__/
