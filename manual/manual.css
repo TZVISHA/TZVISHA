@@ -36,7 +36,6 @@ strong, b { font-weight: 800; color: var(--navy); }
 .sheet { width: calc(210mm + 2 * var(--b)); height: calc(297mm + 2 * var(--b)); position: relative; overflow: hidden;
          page-break-after: always; break-after: page; background: #fff; }
 .sheet.light { background: var(--paper); }
-html.print .sheet.light { background: linear-gradient(var(--paper), var(--paper)) no-repeat center / calc(210mm + 6mm) calc(297mm + 6mm), #fff; }
 .sheet.light::before { content: ""; position: absolute; top: calc(var(--b) + 7mm); bottom: calc(var(--b) + 7mm);
   right: calc(var(--b) + 7mm); left: calc(var(--b) + 7mm); border: .5px solid var(--line); pointer-events: none; }
 .sheet.light.first::before { top: calc(var(--b) + 51mm); border-top: none; }
@@ -52,7 +51,6 @@ html.print .sheet.light { background: linear-gradient(var(--paper), var(--paper)
 .crop.bl { bottom: 0; left: 0; border-right: .3pt solid #000; border-top: .3pt solid #000; width: calc(var(--b) - 3mm); height: calc(var(--b) - 3mm); }
 .crop.br { bottom: 0; right: 0; border-left: .3pt solid #000; border-top: .3pt solid #000; width: calc(var(--b) - 3mm); height: calc(var(--b) - 3mm); }
 html:not(.print) .crop { display: none; }
-html.print .sheet { background: #fff; }
 
 /* footer */
 .ft { position: absolute; bottom: calc(var(--b) + 9.5mm); right: calc(var(--b) + 17mm); left: calc(var(--b) + 17mm);
@@ -358,3 +356,25 @@ ol.rules li.core .he, ol.rules li.core .en-r { color: var(--navy); font-weight: 
 .menu-f { font-size: 10.6pt; line-height: 1.5; }
 .menu-f b { display: block; color: var(--meat); margin-bottom: 2px; }
 .sheet.card ol.rules .en-r { font-size: 10.8pt; }
+.menu-f { color: #33414d; background: var(--ivory); border-top: 1px solid var(--line); }
+.menu-f b { color: var(--gold-d); }
+
+/* design review round: crew cards fit one page; footer stacks */
+.sheet.card ol.rules li { padding: 6px 0; gap: 11px; }
+.sheet.card ol.rules .he { font-size: 12.6pt; line-height: 1.36; }
+.sheet.card ol.rules .en-r { font-size: 10.4pt; line-height: 1.32; margin-top: 1px; }
+.sheet.card ol.rules .n { width: 29px; height: 29px; font-size: 10.4pt; }
+.sheet.card .dept-intro div { padding: 5px 10px; font-size: 10.4pt; line-height: 1.36; }
+.card-foot { flex-direction: column; align-items: center; gap: 1px; padding: 7px 14px; text-align: center; margin-top: 8px; }
+.card-foot span[dir=ltr] { order: 2; }
+td.flag { font-weight: 600; }
+.sheet.card.first .band { height: calc(40mm + var(--b)); padding-bottom: 6mm; }
+.sheet.card.first .band h1 { font-size: 27pt; }
+.sheet.card.first .band .ch-num svg { width: 54px; height: 54px; }
+.sheet.card.first .content { top: calc(var(--b) + 46mm); bottom: calc(var(--b) + 17mm); }
+.sheet.light.card.first::before { top: calc(var(--b) + 40mm); }
+.sheet.card ol.rules li { padding: 5px 0; }
+.sheet.card ol.rules .he { font-size: 12.4pt; }
+
+.slug { position: absolute; inset: 0; border: 5mm solid #fff; z-index: 8; pointer-events: none; }
+html:not(.print) .slug { display: none; }

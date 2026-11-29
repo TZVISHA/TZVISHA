@@ -57,54 +57,69 @@ for i, d in enumerate(staff_data.DEPTS, 1):
         icon=d["icon"], sub_ltr=True, toc=False, cls="card")
 
 # =============================================================== ב — menus
+REMOVED = []   # (menu, he, en, reason) – dishes taken out of the sample menus
+def _sev(flag):
+    return menus_data._SEVERITY.get(flag, 10) if flag else 99
+
+def clean_menu(m):
+    """Drop dishes that conflict with the kashrut policy or are doubtful; keep routine conditions as notes."""
+    secs, notes = [], []
+    for s in m["sections"]:
+        keep = []
+        for it in s["items"]:
+            sv = _sev(it.get("flag"))
+            if sv <= 3 or sv == 9:
+                REMOVED.append((m["he"], it["he"], it["en"], it["flag"]))
+                continue
+            if it.get("flag") and it["flag"] not in notes:
+                notes.append(it["flag"])
+            keep.append(it)
+        if keep:
+            secs.append({"he": s["he"], "en": s["en"], "items": keep})
+    return secs, notes
+
 def menu_block(m):
     typ = {"meat": "בשרי", "dairy": "חלבי", "pareve": "פרווה"}.get(m.get("type"), "")
-    src = {"standard": "מבוסס על הסטנדרט", "missing": "לא סופק תפריט מקור"}.get(m.get("source"), "תפריט לדוגמה")
+    src = {"standard": "מבוסס על הסטנדרט", "missing": "לא סופק תפריט מקור"}.get(m.get("source"), "תפריט לדוגמה – לתכנון")
+    sections, cond = clean_menu(m)
     secs = ""
-    for s in m["sections"]:
-        items = "".join(
-            f'<li class="{"fl" if it.get("flag") else ""}">{e(it["he"])}'
-            f'{" ⚑" if it.get("flag") else ""}<span class="e">{_h.escape(it["en"])}</span></li>' for it in s["items"])
+    for s in sections:
+        items = "".join(f'<li>{e(it["he"])}<span class="e">{_h.escape(it["en"])}</span></li>' for it in s["items"])
         secs += f'<div class="menu-s"><h4>{e(s["he"])} · <span dir="ltr">{_h.escape(s["en"])}</span></h4><ul>{items}</ul></div>'
-    flags = [f'{it["he"]} – {it["flag"]}' for s in m["sections"] for it in s["items"] if it.get("flag")]
-    notes = list(m.get("notes", []))
+    notes = cond + [n for n in m.get("notes", []) if n not in cond]
     foot = ""
-    if flags or notes:
-        li = "".join(f"<div>⚑ {e(x)}</div>" for x in flags) + "".join(f"<div>• {e(x)}</div>" for x in notes)
-        foot = f'<div class="menu-f"><b>לבירור לפני אישור התפריט:</b>{li}</div>'
+    if notes:
+        foot = '<div class="menu-f"><b>דגשים לביצוע</b>' + "".join(f"<div>• {e(x)}</div>" for x in notes) + "</div>"
     head = (f'<div class="menu-h keep"><b>{e(m["he"])} · <span dir="ltr">{_h.escape(m["en"])}</span></b>'
             f'<span>{src}</span><span class="mt {m.get("type","")}">{typ}</span></div>')
-    out = [head]
-    if secs: out.append(f'<div class="menu-b splittable">{secs}</div>')
-    if foot: out.append(foot)
-    return "".join(out)
+    return head + (f'<div class="menu-b splittable">{secs}</div>' if secs else "") + foot
 
 if menus_data:
+    blocks = [(m, menu_block(m)) for m in menus_data.MENUS if m["sections"]]
     intro_b = (
-        callout("סטטוס התפריטים: לדוגמה בלבד – לא מאושרים",
-                "התפריטים מבוססים על תפריטי הפלגה קודמת ומשמשים חומר ייחוס לשף. הם אינם סטנדרט מחייב ואינם מאושרים הלכתית. "
-                "פריט המסומן ⚑ אינו תואם את מדיניות הכשרות העדכנית או טעון בירור, ואין להגישו לפני אישור הרב האחראי.", "rabbi") +
+        callout("תפריטים לתכנון מראש – לא סטנדרט מחייב",
+                "התפריטים מבוססים על תפריטי הפלגה קודמת ומשמשים בסיס לתכנון מול השף. הם אינם מחייבים ואינם מאושרים הלכתית: "
+                "כל תפריט נבדק ומאושר מחדש בכל הפלגה, לפי המלאי, יכולת האונייה והנחיות הרב האחראי.", "rabbi") +
         h2("הסטנדרט המחייב") + ul(menus_data.STANDARD) +
         h2("ההבדל בין סטנדרט לתפריט לדוגמה") +
         table(["", "סטנדרט נדרש", "תפריט לדוגמה"], [
-            ["מעמד", "מחייב בכל הפלגה", "הצעה לשף; ניתן לשינוי"],
+            ["מעמד", "מחייב בכל הפלגה", "הצעה לתכנון; ניתן לשינוי"],
             ["מקור", "מדיניות הכשרות (פרק 2) והנחיות הרב", "תפריטי הפלגה קודמת"],
             ["שינוי", "רק באישור הרב האחראי", "בתיאום השף והמשגיח, לפי המלאי ויכולת האונייה"],
             ["שעות וכמויות", "אינן חלק מהסטנדרט", "אין לאמץ מהפלגה קודמת"],
         ], ["20%", "40%", "40%"]) +
-        h2("פריטים מסומנים – ריכוז") +
-        table(["תפריט", "פריט", "הבירור הנדרש"],
-              [[f["menu"], f["item_en"], (f["flag"], "flag")] for f in menus_data.FLAG_SUMMARY if f.get("severity", 1) <= 4], ["24%", "34%", "42%"]) +
-        p(f"בסך הכול מסומנים בתפריטים {len(menus_data.FLAG_SUMMARY)} פריטים. בטבלה – החמורים שבהם; היתר מסומנים ⚑ בתפריטים עצמם, עם הבירור הנדרש בתחתית כל תפריט.") +
+        h2("מנות שהוסרו מתפריטי המקור") +
+        p(f"מתפריטי המקור הוסרו {len(REMOVED)} מנות שאינן תואמות את מדיניות הכשרות או שכשרותן טעונה בירור. "
+          "הן מפורטות כאן כדי שאפשר יהיה להחליפן או להחזירן בגרסה מאושרת.") +
+        table(["תפריט", "המנה שהוסרה", "הסיבה"],
+              [[a, f"{b} · {c}", (d, "flag")] for a, b, c, d in REMOVED], ["22%", "38%", "40%"]) +
         h2("תפריטים שלא סופקו") +
         ul(["**תפריט ילדים** – לא נכלל בחומר המקור. להשלמה בתיאום השף, מנהל הקבוצה והרב. מנות ילדים מגיעות מהמטבח הכשר בלבד.",
             "**ארוחות מיוחדות** (אלרגיות, ללא גלוטן, צמחוני) – אין תפריט מקור. כל מקרה לגופו, לפי אישור הרב (פרק 27)."])
     )
-    add("app-b", "נספח ב׳", "תפריטים לדוגמה וסטנדרט קולינרי", "דו־לשוני, לשימוש השף · כל פריט מסומן טעון בירור", intro_b, icon="cloche")
-    for i, m in enumerate(menus_data.MENUS, 1):
-        if not m["sections"]:
-            continue
-        add(f"menu-{m['key']}", f"נספח ב׳ · תפריט {i}", m["he"], m["en"], menu_block(m), icon="cloche",
+    add("app-b", "נספח ב׳", "תפריטים לדוגמה וסטנדרט קולינרי", "דו־לשוני, לשימוש השף · בסיס לתכנון מראש", intro_b, icon="cloche")
+    for i, (m, blk) in enumerate(blocks, 1):
+        add(f"menu-{m['key']}", f"נספח ב׳ · תפריט {i}", m["he"], m["en"], blk, icon="cloche",
             sub_ltr=True, toc=False, cls="menu-page")
 
 # =============================================================== ג — checklists
@@ -357,7 +372,7 @@ RABBI = [
     ("תרומות ומעשרות", "מקרים שבהם מקור התוצרת מחייב בירור.", "15"),
     ("טבילת כלים", "אישור שאינה נדרשת – הציוד בבעלות האונייה.", "2"),
     ("נר הבדלה", "הבדלה ללא נר, כשהאונייה אינה מאשרת אש.", "37"),
-    ("תפריטים", "הפריטים המסומנים ⚑ בנספח ב׳ (מיני דגים, נתחים, כבד אווז, קינוחים, פסטו ועוד).", "נספח ב׳"),
+    ("תפריטים", "אישור התפריט בכל הפלגה; המנות שהוסרו מתפריטי המקור (מיני דגים, נתחים, כבד אווז, מנות עם חשש חלבי).", "נספח ב׳"),
 ]
 rb = (
     callout("מטרת הרשימה",
