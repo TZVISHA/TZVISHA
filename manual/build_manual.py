@@ -15,12 +15,16 @@ def e(s):  # escape, but allow a tiny inline markup: **bold**
     return "".join(f"<strong>{p}</strong>" if i % 2 else p for i, p in enumerate(parts))
 
 # ---------------------------------------------------------------- building blocks
+def label(num):
+    return f"פרק {int(num)}" if num.isdigit() else num
+
 def chapter(num, part, title, subtitle, body):
     return f"""
 <section class="page">
-  <div class="strip"><span class="num">{num}</span><span class="part">{part}</span></div>
+  <div class="strip"><span class="num">{label(num)}</span><span class="sep">◆</span><span class="part">{part}</span></div>
   <h1>{e(title)}</h1>
   <p class="sub">{e(subtitle)}</p>
+  <div class="orn"><span></span><i>◆</i><span></span></div>
   {body}
 </section>"""
 
@@ -78,7 +82,7 @@ TOC = [
     ("11", "שבת – בית הכנסת"),
     ("12", "שבת – סדר הארוחות"),
     ("part", "חלק ד׳ · בקרה וסיום"),
-    ("13", "תפריטים ושירותים מיוחדים"),
+    ("13", "מתכונת הארוחות, תפריטים ושירותים מיוחדים"),
     ("14", "בקרה, הדרכת צוות וסיום הקרוז"),
     ("part", "נספחים"),
     ("א", "רשימות ביקורת למשגיח"),
@@ -110,18 +114,13 @@ def toc_page(pagemap):
     g = "".join(f'<div class="g"><b>{e(a)}</b><span>{e(b)}</span></div>' for a, b in gloss)
     return f"""
 <section class="page">
-  <div class="strip"><span class="num">00</span><span class="part">פתח דבר</span></div>
+  <div class="strip"><span class="num">פתח דבר</span></div>
   <h1>תוכן העניינים</h1>
-  <p class="sub">מבנה החוברת, מונחים וקוד צבעים</p>
+  <p class="sub">מבנה החוברת ומונחי יסוד</p>
+  <div class="orn"><span></span><i>◆</i><span></span></div>
   <div class="toc">{rows}</div>
   <h2>מונחים</h2>
   <div class="gloss">{g}</div>
-  <h2>קוד הצבעים לאורך החוברת ובמטבח</h2>
-  <div class="codes">
-    <div class="code meat"><b>אדום</b><span>בשרי</span></div>
-    <div class="code dairy"><b>כחול</b><span>חלבי</span></div>
-    <div class="code pareve"><b>ירוק</b><span>פרווה</span></div>
-  </div>
 </section>"""
 
 # ---- Chapter 1
@@ -141,7 +140,7 @@ pages.append(("1", chapter("01", P1, "תפקיד המשגיח ועקרונות �
     ]) +
     callout("אין מאלתרים בכשרות",
         "כל שאלה, ספק או בקשה מיוחדת מחייבים פנייה למשגיח לפני פעולה. "
-        "מול עובדי האונייה המשגיח מוצג כ־Kosher Chef.", "warn") +
+        "מול עובדי האונייה המשגיח נקרא \"השף הכשר\" (Kosher Chef).", "warn") +
     h2("למי מיועדת החוברת") +
     p("למשגיחי כשרות ולמנהלי קבוצות בקרוזים כשרים. החוברת מלווה את העבודה מההכנות שלפני ההפלגה, "
       "דרך העבודה השוטפת והשבת, ועד סגירת המטבח בסיום הקרוז. הנספחים מיועדים להדפסה: "
@@ -276,7 +275,7 @@ pages.append(("6", chapter("06", P2, "מחלקות המטבח",
 
 # ---- Chapter 7
 pages.append(("7", chapter("07", P2, "המסעדה והשירות",
-    "הפרדה, תפריטים, מלצרים ומתכונת הארוחות",
+    "הפרדה, תפריטים, מלצרים ושירות לנוסעים",
     h2("הפרדה תפעולית") +
     ul([
         "במתחם משותף – שולחנות חיץ ומקומות ספייר, עמדות שירות נפרדות ומניעת מעבר של אוכל לא כשר דרך האזור הכשר.",
@@ -288,19 +287,12 @@ pages.append(("7", chapter("07", P2, "המסעדה והשירות",
         "התפריט היומי נקבע עם השף על בסיס הסטנדרט של הקבוצה; המשגיח שולט בתפריט ומאשר את פתיחת כל ארוחה.",
         "לפקח גם על מילוי חוזר, קינוחים, מנות מיוחדות, מנות ילדים ואלרגיות. כל המזון יוצא מהמטבח הכשר בלבד; אלרגיות מתואמות גם עם צוות בטיחות המזון.",
         "עוגות יום הולדת: הכנה מאושרת, זיהוי, אחסון מפוקח והעברה לאורח בפיקוח.",
-        "משקאות מהבר – לפי אישור; יין מטופל רק בידי הגורמים המורשים. בקשות מיוחדות מופנות ל־Kosher Chef או לאחראי הקבוצה.",
+        "משקאות מהבר – לפי אישור; יין מטופל רק בידי הגורמים המורשים. בקשות מיוחדות מופנות לשף הכשר (Kosher Chef) או לאחראי הקבוצה.",
     ]) +
     h2("שירות לנוסעים") +
     p("המשגיח משתדל לסייע לאחרים במסגרת שעות הפעילות. אין להביא אוכל חלופי ממטבח כללי. "
       "ארוחות חריגות יוכנו ויופרדו לפי הנוהל, וצוות הקבוצה אוכל במסעדה הכשרה. "
-      "מזון שנשלח לחדר בדרך שאינה בפיקוח המערך – אינו כשר; מנה שהוחזרה נזרקת ומוחלפת במנה חדשה.") +
-    h2("מתכונת הארוחות") +
-    table(["ארוחה", "מתכונת"], [
-        ["בוקר", "בופה כשר ייעודי – חלבי ופרווה"],
-        ["צהריים", "בופה כשר ייעודי – בשרי"],
-        ["שעת תה", "בופה כשר ייעודי – פרווה בלבד"],
-        ["ערב", "מסעדה כשרה או מתחם מופרד, לפי גודל הקבוצה"],
-    ], ["22%", "78%"])
+      "מזון שנשלח לחדר בדרך שאינה בפיקוח המערך – אינו כשר; מנה שהוחזרה נזרקת ומוחלפת במנה חדשה.")
 )))
 
 # ---- Chapter 8
@@ -420,7 +412,14 @@ pages.append(("12", chapter("12", P3, "שבת – סדר הארוחות",
 
 # ---- Chapter 13
 pages.append(("13", chapter("13", P4, "תפריטים ושירותים מיוחדים",
-    "סטנדרט גמיש, בקרה ותיאום מראש",
+    "מתכונת הארוחות, סטנדרט גמיש ותיאום מראש",
+    h2("מתכונת הארוחות") +
+    table(["ארוחה", "מתכונת"], [
+        ["בוקר", "בופה כשר ייעודי – חלבי ופרווה"],
+        ["צהריים", "בופה כשר ייעודי – בשרי"],
+        ["שעת תה", "בופה כשר ייעודי – פרווה בלבד"],
+        ["ערב", "מסעדה כשרה או מתחם מופרד, לפי גודל הקבוצה"],
+    ], ["22%", "78%"]) +
     h2("ניהול תפריטים") +
     ul([
         "לבנות תפריטים עם השף לפי מלאי, יכולת האונייה ומספר הנוסעים; לוודא התאמה בין גרסת השף לתפריט המוצג לנוסעים.",
@@ -434,10 +433,7 @@ pages.append(("13", chapter("13", P4, "תפריטים ושירותים מיוח�
         ["טפניאקי / ערב גריל", "אפשרי לפי זמינות האונייה ובאישור מראש של מקום, ציוד, תפריט ופיקוח. טפניאקי כרוך בתשלום נוסף."],
         ["שירות יין בתשלום", "באחריות הנהלת הקבוצה והצוות הבוגר המורשה בלבד, בהתאם לחוק ולנוהל הכשרות."],
     ], ["26%", "74%"]) +
-    h2("מסמכי תפריט היסטוריים") +
-    note("הקובץ Menu Kosher Master, תפריטי Favolosa משנים 2024–2025 ותמונות התפריטים משמשים חומר ייחוס בלבד. "
-         "אין לאמץ שעות, כמויות או רכיבים ללא התאמה ואישור. מאגר התפריטים המלא יישאר מסמך נפרד; "
-         "סטנדרט מינימום סופי טרם נקבע.")
+    note("**מסמכי תפריט היסטוריים:** Menu Kosher Master ותפריטי Favolosa (2024–2025) הם חומר ייחוס בלבד – אין לאמץ מהם שעות, כמויות או רכיבים ללא אישור. סטנדרט מינימום סופי טרם נקבע.")
 )))
 
 # ---- Chapter 14
@@ -720,28 +716,35 @@ def doc(body, extra_class=""):
 <body class="{extra_class}">{body}</body></html>"""
 
 # body page 1 = TOC; chapter k is on page index+2
-pagemap = {key: idx + 2 for idx, (key, _) in enumerate(pages) if key}
-body = toc_page(pagemap) + "".join(h for _, h in pages)
+import json
+pm_file = HERE / "pagemap.json"
+found = json.loads(pm_file.read_text()) if pm_file.exists() else {}
+pagemap = {key: found.get(str(idx), idx + 2) for idx, (key, _) in enumerate(pages) if key}
+marked = [h.replace('<div class="strip">', f'<div class="strip"><span class="mk">QQ{idx}QQ</span>', 1)
+          for idx, (_, h) in enumerate(pages)]
+body = toc_page(pagemap) + "".join(marked)
 (HERE / "body.html").write_text(doc(body), encoding="utf-8")
 EXPECTED_BODY_PAGES = 1 + len(pages)
 (HERE / "expected_pages.txt").write_text(str(EXPECTED_BODY_PAGES))
 
 cover = f"""
 <section class="cover">
-  <div class="c-top">KOSHER CRUISE &nbsp;/&nbsp; OPERATIONS MANUAL</div>
-  <div class="c-main">
-    <div class="c-kicker">מדריך מקצועי &nbsp;|&nbsp; מהדורה {VERSION}</div>
-    <div class="c-title">ניהול הכשרות<br><span>באוניות קרוז</span></div>
-    <div class="c-rule"></div>
+  <div class="frame"><div class="frame2">
+    <div class="c-top">KOSHER CRUISE OPERATIONS</div>
+    <div class="c-emblem"><svg viewBox="0 0 100 100" width="96" height="96" fill="none" stroke="#c9a45c" stroke-width="1.6"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="40" stroke-width=".8"/><path d="M22 58 q7 -7 14 0 t14 0 t14 0 t14 0"/><path d="M26 68 q6 -6 12 0 t12 0 t12 0 t12 0" stroke-width="1.1"/><path d="M50 22 v26 M38 34 h24 M50 48 l-10 -6 M50 48 l10 -6" stroke-width="1.4"/></svg></div>
+    <div class="c-kicker">מדריך מקצועי</div>
+    <div class="c-title">ניהול הכשרות</div>
+    <div class="c-title2">באוניות קרוז</div>
+    <div class="c-orn"><span></span><i>◆</i><span></span></div>
     <div class="c-for">מדריך למשגיחי כשרות ולמנהלי הקבוצה</div>
     <div class="c-scope">מההכנות להפלגה ועד סגירת המטבח</div>
-  </div>
-  <div class="c-boxes">
-    <div><b>מטרת המדריך</b>להעניק למשגיח שיטת עבודה מעשית וברורה: מה לדרוש מהאונייה, מה לבדוק בכל מחלקה, כיצד לפקח על כל הארוחות ואיך להיערך לשבת.</div>
-    <div><b>עקרון האחריות</b>המשגיח שומר על רציפות הפיקוח – מקבלת חומרי הגלם ועד הגשת המנה לנוסע. בכל ספק פונים לרב האחראי; צוות האונייה פונה לשף הכשר.</div>
-    <div><b>מה בחוברת</b>14 פרקים בארבעה חלקים, ונספחים להדפסה: רשימות ביקורת, טפסי תיאום, שלט לצוות ו־9 כרטיסי הדרכה דו־לשוניים.</div>
-  </div>
-  <div class="c-foot">{DATE} &nbsp;|&nbsp; טיוטת עבודה לאישור הרב האחראי</div>
+    <div class="c-boxes">
+      <div><b>מטרת המדריך</b>שיטת עבודה מעשית וברורה: מה לדרוש מהאונייה, מה לבדוק בכל מחלקה, כיצד לפקח על הארוחות ואיך להיערך לשבת.</div>
+      <div><b>עקרון האחריות</b>רציפות הפיקוח – מקבלת חומרי הגלם ועד הגשת המנה לנוסע. בכל ספק – פונים לרב האחראי.</div>
+      <div><b>מה בחוברת</b>14 פרקים בארבעה חלקים, ונספחים להדפסה: רשימות ביקורת, טפסים, שלט לצוות ו־9 כרטיסי הדרכה.</div>
+    </div>
+    <div class="c-foot">מהדורה {VERSION} &nbsp;·&nbsp; {DATE} &nbsp;·&nbsp; טיוטת עבודה לאישור הרב האחראי</div>
+  </div></div>
 </section>"""
 (HERE / "cover.html").write_text(doc(cover, "cover-doc"), encoding="utf-8")
 print("pages:", EXPECTED_BODY_PAGES, pagemap)
