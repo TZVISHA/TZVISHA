@@ -3,7 +3,7 @@
 import json, os, subprocess, pathlib, shutil
 HERE = pathlib.Path(__file__).parent
 def run(pad):
-    env = dict(os.environ, MANUAL_EDITION="short", MANUAL_ONE="1", MANUAL_PARTS="short,one_extra", MANUAL_OUT="one", MANUAL_PAD=str(pad))
+    env = dict(os.environ, MANUAL_EDITION="short", MANUAL_ONE="1", MANUAL_PARTS="short_detailed,one_extra", MANUAL_OUT="one", MANUAL_PAD=str(pad))
     subprocess.run(["python3", "build.py"], cwd=HERE, check=True, env=env, stdout=subprocess.DEVNULL)
     out = subprocess.run(["node", "render.js", "screen"], cwd=HERE, check=True, env=env, capture_output=True, text=True).stdout
     print(out.strip().splitlines()[-1])

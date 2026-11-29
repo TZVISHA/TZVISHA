@@ -179,3 +179,16 @@ ICONS = {k: _I.format(v) for k, v in {
 }.items()}
 
 def icon(k): return f'<span class="ic">{ICONS[k]}</span>'
+
+# ------------------------------------------------------------------ simple edition blocks
+def dos(items):
+    return '<ul class="dos">' + "".join(f"<li>{e(i)}</li>" for i in items) + "</ul>"
+
+def donts(items):
+    return '<ul class="donts">' + "".join(f"<li>{e(i)}</li>" for i in items) + "</ul>"
+
+def ask_rabbi(text):
+    return f'<div class="askrabbi"><b>שואלים את הרב</b>{e(text)}</div>'
+
+def remember(text):
+    return f'<div class="remember"><b>לזכור</b>{e(text)}</div>'
