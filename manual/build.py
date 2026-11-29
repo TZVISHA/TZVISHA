@@ -116,12 +116,28 @@ def flow_section(c, part):
 def fixed(sheet_html):
     return f'<div class="item fixed">{sheet_html}</div>'
 
+EDITION = os.environ.get("MANUAL_EDITION", "full")
+
+def cover_short():
+    return f"""<div class="sheet dark cover"><div class="bgpat"></div><div class="frame"><div class="frame2">
+  <div class="c-rose">{rose(560)}</div>
+  <div class="c-top">KOSHER CRUISE OPERATIONS · FIELD GUIDE</div>
+  <div class="c-emblem">{EMBLEM}</div>
+  <div class="c-kicker">המדריך המקוצר למשגיח</div>
+  <div class="c-title">ניהול הכשרות</div>
+  <div class="c-title2">באוניות קרוז</div>
+  <div class="c-orn"><span></span><i>◆</i><span></span></div>
+  <div class="c-for">עמוד אחד לכל נושא – לעבודה בשטח</div>
+  <div class="c-scope">הפירוט המלא – בספר הנהלים, מהדורה {VERSION}</div>
+  <div class="c-foot">מהדורה {VERSION} &nbsp;·&nbsp; {STATUS}</div>
+</div></div></div>"""
+
 def build():
     parts = load_parts()
-    seq = [fixed(cover()), fixed(half())]
+    seq = [fixed(cover_short())] if EDITION == "short" else [fixed(cover()), fixed(half())]
     toc_data = []
     for part in parts:
-        if part["id"] not in ("front",):
+        if part["id"] not in ("front",) and EDITION != "short":
             seq.append(fixed(divider(part)))
             toc_data.append(("part", part["kicker"] + " · " + part["title"], f"part-{part['id']}"))
         for c in part["chapters"]:
@@ -130,7 +146,7 @@ def build():
                     seq.append(fixed(s))
             else:
                 seq.append(flow_section(c, part))
-            if c.get("toc", True) and part["id"] != "front":
+            if c.get("toc", True) and (part["id"] != "front" or EDITION == "short"):
                 toc_data.append((c.get("label", "פרק " + c["num"]), c.get("toc_title", c["title"]), c["key"]))
             elif c.get("toc_front"):
                 toc_data.append(("", c["title"], c["key"]))
