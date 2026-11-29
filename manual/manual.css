@@ -251,3 +251,16 @@ h2::before { width: 9px; height: 9px; }
 .d-title { margin: 2mm 0 0; font-size: 50pt; font-weight: 800; color: #e6cc92;
            text-shadow: 0 1px 0 #f8e9c0, 0 2px 0 #9a7533, 0 4px 10px rgba(0,0,0,.45); }
 .c-title2 { text-shadow: 0 3px 8px rgba(0,0,0,.4); }
+
+/* ---- new pages ---- */
+.band .ch-num svg { width: 64px; height: 64px; color: #e2c486; display: block; }
+.stamp { position: absolute; left: 6mm; top: 2mm; transform: rotate(-12deg); border: 2px solid var(--meat); color: var(--meat);
+         font-weight: 800; font-size: 20pt; padding: 0 14px; letter-spacing: 4px; opacity: .8; }
+.hw { font-family: "Assistant"; color: #1f4f86; font-weight: 600; }
+.fill .line.hw { height: auto; padding: 0 6px 1px; font-size: 11.5pt; }
+table.sample td { height: auto; font-size: 11pt; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile { border: .6px solid var(--line); border-top: 3px solid var(--gold); background: #fff; padding: 8px 14px 4px; }
+.tile h3 { margin: 0 0 4px; font-size: 13.5pt; color: var(--navy); }
+.tile ul { margin-bottom: 4px; } .tile li { font-size: 11.6pt; margin-bottom: 4px; }
+.gloss { gap: 4px 22px; font-size: 10.3pt; line-height: 1.35; }
