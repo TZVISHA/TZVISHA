@@ -18,19 +18,49 @@ def e(s):  # escape, but allow a tiny inline markup: **bold**
 def label(num):
     return f"פרק {int(num)}" if num.isdigit() else num
 
+import math
+def rose(size=300, op=1.0):
+    """Gold compass rose (line art) as inline SVG."""
+    c = 150; g = []
+    for r, w in ((146, 1.2), (138, .5), (118, .8), (60, .6), (52, .4)):
+        g.append(f'<circle cx="{c}" cy="{c}" r="{r}" stroke-width="{w}"/>')
+    for k in range(72):
+        a = math.radians(k * 5); r1 = 138 if k % 2 else 130
+        g.append(f'<line x1="{c+r1*math.sin(a):.1f}" y1="{c-r1*math.cos(a):.1f}" x2="{c+146*math.sin(a):.1f}" y2="{c-146*math.cos(a):.1f}" stroke-width=".5"/>')
+    def star(n, R, r, rot, fill):
+        pts = []
+        for k in range(2 * n):
+            a = math.radians(rot + k * 180 / n); rr = R if k % 2 == 0 else r
+            pts.append(f"{c+rr*math.sin(a):.1f},{c-rr*math.cos(a):.1f}")
+        return f'<polygon points="{" ".join(pts)}" fill="{fill}" stroke-width=".8"/>'
+    g.append(star(8, 112, 26, 22.5, "none"))
+    g.append(star(4, 132, 22, 0, "none"))
+    for k in range(4):
+        a = math.radians(k * 90)
+        g.append(f'<polygon points="{c},{c} {c+132*math.sin(a):.1f},{c-132*math.cos(a):.1f} {c+22*math.sin(a+math.pi/4):.1f},{c-22*math.cos(a+math.pi/4):.1f}" fill="currentColor" fill-opacity=".35" stroke="none"/>')
+    g.append(f'<circle cx="{c}" cy="{c}" r="6" fill="currentColor" stroke="none"/>')
+    return (f'<svg viewBox="0 0 300 300" width="{size}" height="{size}" fill="none" stroke="currentColor" '
+            f'style="opacity:{op}">{"".join(g)}</svg>')
+
+GRAD = '<defs><linearGradient id="GID" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a7533"/><stop offset=".3" stop-color="#e2c486"/><stop offset=".5" stop-color="#fbedc4"/><stop offset=".7" stop-color="#d2ad66"/><stop offset="1" stop-color="#8f6b2c"/></linearGradient></defs>'
+def gold_title(text, size, w=600, h=None, gid="g1", weight=800):
+    h = h or int(size * 1.3)
+    return (f'<svg viewBox="0 0 {w} {h}" width="100%" style="display:block;overflow:visible">' + GRAD.replace("GID", gid) +
+            f'<text x="{w/2}" y="{h*0.78:.0f}" text-anchor="middle" direction="rtl" font-family="Frank" '
+            f'font-weight="{weight}" font-size="{size}" fill="url(#{gid})">{text}</text></svg>')
+
+def band(kicker_num, part, title, sub, big, sub_ltr=False):
+    sub_html = (f'<p class="sub" dir="ltr">{html.escape(sub)}</p>' if sub_ltr else f'<p class="sub">{e(sub)}</p>')
+    part_html = f'<span class="sep">◆</span><span class="part">{part}</span>' if part else ""
+    return f"""<div class="band"><div class="b-rose">{rose(260)}</div>
+  <div class="b-txt"><div class="strip"><span class="num">{kicker_num}</span>{part_html}</div>
+  <h1>{e(title)}</h1>{sub_html}</div><div class="ch-num">{big}</div></div><!--/band-->"""
+
 def chapter(num, part, title, subtitle, body):
     big = num if num.isdigit() else num.replace("נספח ", "")
     return f"""
 <section class="page">
-  <div class="ch-head">
-    <div class="ch-t">
-      <div class="strip"><span class="num">{label(num)}</span><span class="sep">◆</span><span class="part">{part}</span></div>
-      <h1>{e(title)}</h1>
-      <p class="sub">{e(subtitle)}</p>
-    </div>
-    <div class="ch-num">{big}</div>
-  </div>
-  <div class="orn"><span></span><i>◆</i><span></span></div>
+  {band(label(num), part, title, subtitle, big)}
   {body}
 </section>"""
 
@@ -120,10 +150,7 @@ def toc_page(pagemap):
     g = "".join(f'<div class="g"><b>{e(a)}</b><span>{e(b)}</span></div>' for a, b in gloss)
     return f"""
 <section class="page">
-  <div class="strip"><span class="num">פתח דבר</span></div>
-  <h1>תוכן העניינים</h1>
-  <p class="sub">מבנה החוברת ומונחי יסוד</p>
-  <div class="orn"><span></span><i>◆</i><span></span></div>
+  {band("פתח דבר", "", "תוכן העניינים", "מבנה החוברת ומונחי יסוד", "◆")}
   <div class="toc">{rows}</div>
   <h2>מונחים</h2>
   <div class="gloss">{g}</div>
@@ -545,7 +572,7 @@ pages.append(("ג", chapter("נספח ג", PX, "טופס תיאום זמני פ�
 # ---- Appendix D: poster
 pages.append(("ד", f"""
 <section class="page poster-page">
-  <div class="strip"><span class="num">נספח ד</span><span class="part">{PX} · שלט לתלייה בכל עמדה כשרה</span></div>
+  {band("נספח ד", PX, "שלט לצוות האונייה", "לתלייה בכל עמדה כשרה – במטבח, בקצבייה, במאפייה ובמסעדה", "ד")}
   <div class="poster" dir="ltr" lang="en">
     <div class="p-top">KOSHER AREA</div>
     <div class="p-title">STOP &amp; ASK<br>THE KOSHER CHEF</div>
@@ -701,11 +728,7 @@ def staff_card(i, he, en, rules):
         for j, (h, t) in enumerate(rules, 1))
     return f"""
 <section class="page card">
-  <div class="strip"><span class="num">נספח ה · {i}/9</span><span class="part">כרטיס הדרכה לצוות האונייה</span></div>
-  <div class="card-head">
-    <h1>{e(he)}</h1>
-    <div class="en-h" dir="ltr">{html.escape(en)}</div>
-  </div>
+  {band(f"נספח ה · כרטיס {i} מתוך 9", "כרטיס הדרכה לצוות האונייה", he, en, str(i), sub_ltr=True)}
   <ol class="rules">{items}</ol>
   <div class="card-foot"><span dir="ltr">ALWAYS ASK THE KOSHER CHEF</span><span>בכל ספק – שאלו את השף הכשר</span></div>
 </section>"""
@@ -789,6 +812,7 @@ def divider(part):
             items.append(f'<li><span class="dn">{kind} {k}</span><span class="dl">{e(lab)}</span><span class="dp">{pagemap.get(k,"")}</span></li>')
     return f"""
 <div class="frame"><div class="frame2">
+  <div class="c-rose d">{rose(600)}</div>
   <div class="d-emblem">{EMBLEM}</div>
   <div class="d-kicker">{e(a)}</div>
   <div class="d-title">{e(b)}</div>
@@ -817,6 +841,7 @@ def cover():
   <div class="c-top">KOSHER CRUISE OPERATIONS</div>
   <div class="c-emblem">{EMBLEM}</div>
   <div class="c-kicker">מדריך מקצועי</div>
+  <div class="c-rose">{rose(560)}</div>
   <div class="c-title">ניהול הכשרות</div>
   <div class="c-title2">באוניות קרוז</div>
   <div class="c-orn"><span></span><i>◆</i><span></span></div>
@@ -828,6 +853,7 @@ def cover():
 def back():
     return f"""
 <div class="frame"><div class="frame2 b-in">
+  <div class="c-rose d">{rose(600)}</div>
   <div class="c-emblem">{EMBLEM}</div>
   <div class="b-he">בכל ספק – עוצרים ושואלים</div>
   <div class="b-en">ALWAYS ASK THE KOSHER CHEF</div>
@@ -847,8 +873,11 @@ for n, (kind, key, body, cls, part) in enumerate(seq, 1):
         sheets.append(f'<div class="sheet half">{half()}</div>')
     else:
         content = toc_inner() if kind == "toc" else body
-        sheets.append(f"""<div class="sheet light {cls}">
-  <div class="hd"><span>ניהול הכשרות באוניות קרוז</span><span>{e(part or "")}</span></div>
+        m = re.search(r'<div class="band">.*?<!--/band-->', content, re.S)
+        bandh = m.group(0) if m else ""
+        content = content.replace(bandh, "")
+        sheets.append(f"""<div class="sheet light banded {cls}">
+  {bandh}
   <div class="content">{content}</div>
   <div class="ft"><i>◆</i><span>{n}</span><i>◆</i></div>
 </div>""")
