@@ -1,28 +1,18 @@
-// Renders cover.html + body.html to PDF and merges them (python/pypdf does the merge).
+// Renders manual.html (fixed A4 sheets) to PDF and reports any sheet whose content overflows.
 const { chromium } = require('playwright');
 const path = require('path');
-const fs = require('fs');
 (async () => {
   const dir = __dirname;
   const out = process.argv[2] || path.join(dir, 'Kosher_Cruise_Manual_V012.pdf');
   const browser = await chromium.launch();
   const page = await browser.newPage();
-  const ff = 'font-family: FreeSerif, serif; font-size: 8.5pt; color: #7a7466;';
-  await page.goto('file://' + path.join(dir, 'cover.html'));
+  await page.goto('file://' + path.join(dir, 'manual.html'));
   await page.evaluate(() => document.fonts.ready);
-  await page.pdf({ path: path.join(dir, 'cover.pdf'), format: 'A4', printBackground: true,
-                   margin: { top: 0, bottom: 0, left: 0, right: 0 } });
-  await page.goto('file://' + path.join(dir, 'body.html'));
-  await page.evaluate(() => document.fonts.ready);
-  await page.pdf({
-    path: path.join(dir, 'body.pdf'), format: 'A4', printBackground: true,
-    displayHeaderFooter: true,
-    headerTemplate: `<div dir="rtl" style="${ff} width:100%; margin:0 17mm; display:flex; justify-content:space-between; border-bottom:0.5px solid #d9bd84; padding-bottom:3px;">
-       <span>ניהול כשרות באוניות קרוז · מדריך מקצועי</span><span dir="ltr" style="letter-spacing:1px; color:#b8924a;">KOSHER CRUISE OPERATIONS</span></div>`,
-    footerTemplate: `<div dir="rtl" style="${ff} width:100%; margin:0 17mm; display:flex; justify-content:space-between;">
-       <span>מהדורה 0.12 · טיוטת עבודה לאישור הרב האחראי</span><span>עמוד <span class="pageNumber"></span> מתוך <span class="totalPages"></span></span></div>`,
-    margin: { top: '20mm', bottom: '17mm', left: '17mm', right: '17mm' },
-  });
+  const over = await page.evaluate(() => [...document.querySelectorAll('.sheet')].map((s, i) => {
+    const c = s.querySelector('.content'); if (!c) return null;
+    return c.scrollHeight > c.clientHeight + 1 ? `${i + 1}: +${c.scrollHeight - c.clientHeight}px` : null;
+  }).filter(Boolean));
+  console.log('overflow:', JSON.stringify(over));
+  await page.pdf({ path: out, preferCSSPageSize: true, printBackground: true, margin: { top: 0, bottom: 0, left: 0, right: 0 } });
   await browser.close();
-  console.log('rendered');
 })();

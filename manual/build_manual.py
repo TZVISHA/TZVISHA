@@ -19,11 +19,17 @@ def label(num):
     return f"פרק {int(num)}" if num.isdigit() else num
 
 def chapter(num, part, title, subtitle, body):
+    big = num if num.isdigit() else num.replace("נספח ", "")
     return f"""
 <section class="page">
-  <div class="strip"><span class="num">{label(num)}</span><span class="sep">◆</span><span class="part">{part}</span></div>
-  <h1>{e(title)}</h1>
-  <p class="sub">{e(subtitle)}</p>
+  <div class="ch-head">
+    <div class="ch-t">
+      <div class="strip"><span class="num">{label(num)}</span><span class="sep">◆</span><span class="part">{part}</span></div>
+      <h1>{e(title)}</h1>
+      <p class="sub">{e(subtitle)}</p>
+    </div>
+    <div class="ch-num">{big}</div>
+  </div>
   <div class="orn"><span></span><i>◆</i><span></span></div>
   {body}
 </section>"""
@@ -715,36 +721,137 @@ def doc(body, extra_class=""):
 <title>ניהול כשרות באוניות קרוז</title><style>{CSS}</style></head>
 <body class="{extra_class}">{body}</body></html>"""
 
-# body page 1 = TOC; chapter k is on page index+2
-import json
-pm_file = HERE / "pagemap.json"
-found = json.loads(pm_file.read_text()) if pm_file.exists() else {}
-pagemap = {key: found.get(str(idx), idx + 2) for idx, (key, _) in enumerate(pages) if key}
-marked = [h.replace('<div class="strip">', f'<div class="strip"><span class="mk">QQ{idx}QQ</span>', 1)
-          for idx, (_, h) in enumerate(pages)]
-body = toc_page(pagemap) + "".join(marked)
-(HERE / "body.html").write_text(doc(body), encoding="utf-8")
-EXPECTED_BODY_PAGES = 1 + len(pages)
-(HERE / "expected_pages.txt").write_text(str(EXPECTED_BODY_PAGES))
 
-cover = f"""
-<section class="cover">
-  <div class="frame"><div class="frame2">
-    <div class="c-top">KOSHER CRUISE OPERATIONS</div>
-    <div class="c-emblem"><svg viewBox="0 0 100 100" width="96" height="96" fill="none" stroke="#c9a45c" stroke-width="1.6"><circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="40" stroke-width=".8"/><path d="M22 58 q7 -7 14 0 t14 0 t14 0 t14 0"/><path d="M26 68 q6 -6 12 0 t12 0 t12 0 t12 0" stroke-width="1.1"/><path d="M50 22 v26 M38 34 h24 M50 48 l-10 -6 M50 48 l10 -6" stroke-width="1.4"/></svg></div>
-    <div class="c-kicker">מדריך מקצועי</div>
-    <div class="c-title">ניהול הכשרות</div>
-    <div class="c-title2">באוניות קרוז</div>
-    <div class="c-orn"><span></span><i>◆</i><span></span></div>
-    <div class="c-for">מדריך למשגיחי כשרות ולמנהלי הקבוצה</div>
-    <div class="c-scope">מההכנות להפלגה ועד סגירת המטבח</div>
-    <div class="c-boxes">
-      <div><b>מטרת המדריך</b>שיטת עבודה מעשית וברורה: מה לדרוש מהאונייה, מה לבדוק בכל מחלקה, כיצד לפקח על הארוחות ואיך להיערך לשבת.</div>
-      <div><b>עקרון האחריות</b>רציפות הפיקוח – מקבלת חומרי הגלם ועד הגשת המנה לנוסע. בכל ספק – פונים לרב האחראי.</div>
-      <div><b>מה בחוברת</b>14 פרקים בארבעה חלקים, ונספחים להדפסה: רשימות ביקורת, טפסים, שלט לצוות ו־9 כרטיסי הדרכה.</div>
-    </div>
-    <div class="c-foot">מהדורה {VERSION} &nbsp;·&nbsp; {DATE} &nbsp;·&nbsp; טיוטת עבודה לאישור הרב האחראי</div>
-  </div></div>
-</section>"""
-(HERE / "cover.html").write_text(doc(cover, "cover-doc"), encoding="utf-8")
-print("pages:", EXPECTED_BODY_PAGES, pagemap)
+import re
+EMBLEM = ('<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="50" cy="50" r="46"/>'
+          '<circle cx="50" cy="50" r="40" stroke-width=".8"/><path d="M22 58 q7 -7 14 0 t14 0 t14 0 t14 0"/>'
+          '<path d="M26 68 q6 -6 12 0 t12 0 t12 0 t12 0" stroke-width="1.1"/>'
+          '<path d="M50 22 v26 M38 34 h24 M50 48 l-10 -6 M50 48 l10 -6" stroke-width="1.4"/></svg>')
+
+def part_of(key):
+    if key in ("1", "2", "3"): return P1
+    if key in ("4", "5", "6", "7", "8"): return P2
+    if key in ("9", "10", "11", "12"): return P3
+    if key in ("13", "14"): return P4
+    return PX
+
+def inner(section_html):
+    m = re.search(r'<section class="([^"]*)">(.*)</section>', section_html, re.S)
+    return m.group(1), m.group(2)
+
+# ---- sequence of sheets: (kind, key, inner_html, css_class, part)
+seq = [("cover", None, None, "", None), ("half", None, None, "", None), ("toc", None, None, "", "פתח דבר")]
+cur = None
+for key, h in pages:
+    k2 = key
+    if key is None:  # staff cards 2..9
+        part = PX
+    else:
+        part = part_of(key)
+    if part != cur:
+        seq.append(("divider", None, part, "", part))
+        cur = part
+    cls, body = inner(h)
+    seq.append(("page", key, body, cls, part))
+seq.append(("back", None, None, "", None))
+
+pagemap = {}
+for n, (kind, key, *_r) in enumerate(seq, 1):
+    if kind == "page" and key: pagemap[key] = n
+part_page = {item[2]: n for n, item in enumerate(seq, 1) if item[0] == "divider"}
+
+def toc_inner():
+    rows = ""
+    for k, lab in TOC:
+        if k == "part":
+            rows += f'<div class="toc-part"><span>{e(lab)}</span></div>'
+        else:
+            kind = "פרק" if k.isdigit() else "נספח"
+            rows += (f'<div class="toc-row"><span class="tn">{kind} {k}</span><span class="tl">{e(lab)}</span>'
+                     f'<span class="dots"></span><span class="tp">{pagemap.get(k, "")}</span></div>')
+    cls, body = inner(toc_page(pagemap))
+    # replace toc block with recomputed rows
+    return re.sub(r'<div class="toc">.*?</div>\s*<h2>', f'<div class="toc">{rows}</div>\n  <h2>', body, flags=re.S)
+
+def divider(part):
+    if "·" in part:
+        a, b = [x.strip() for x in part.split("·")]
+    else:
+        a, b = "", part
+    # chapters of this part, from TOC
+    items, on = [], False
+    for k, lab in TOC:
+        if k == "part":
+            on = (lab == part)
+            continue
+        if on:
+            kind = "פרק" if k.isdigit() else "נספח"
+            items.append(f'<li><span class="dn">{kind} {k}</span><span class="dl">{e(lab)}</span><span class="dp">{pagemap.get(k,"")}</span></li>')
+    return f"""
+<div class="frame"><div class="frame2">
+  <div class="d-emblem">{EMBLEM}</div>
+  <div class="d-kicker">{e(a)}</div>
+  <div class="d-title">{e(b)}</div>
+  <div class="c-orn"><span></span><i>◆</i><span></span></div>
+  <ul class="d-list">{''.join(items)}</ul>
+</div></div>"""
+
+def half():
+    return f"""
+<div class="h-wrap">
+  <div class="h-emblem">{EMBLEM}</div>
+  <div class="h-title">ניהול הכשרות באוניות קרוז</div>
+  <div class="h-sub">מדריך מקצועי למשגיחי כשרות ולמנהלי הקבוצה</div>
+  <div class="c-orn gold"><span></span><i>◆</i><span></span></div>
+  <div class="h-boxes">
+    <div><b>מטרת המדריך</b>שיטת עבודה מעשית וברורה: מה לדרוש מהאונייה, מה לבדוק בכל מחלקה, כיצד לפקח על הארוחות ואיך להיערך לשבת.</div>
+    <div><b>עקרון האחריות</b>המשגיח שומר על רציפות הפיקוח – מקבלת חומרי הגלם ועד הגשת המנה לנוסע. בכל ספק פונים לרב האחראי; צוות האונייה פונה לשף הכשר.</div>
+    <div><b>מבנה החוברת</b>ארבעה חלקים ו־14 פרקים, ונספחים להדפסה: רשימות ביקורת, טפסי תיאום, שלט לצוות ותשעה כרטיסי הדרכה דו־לשוניים.</div>
+  </div>
+  <div class="h-ed">מהדורה {VERSION} &nbsp;·&nbsp; {DATE}<br>טיוטת עבודה לאישור הרב האחראי &nbsp;·&nbsp; התוכן מבוסס על הנהלים שנמסרו ואינו מהווה פסק הלכה</div>
+</div>"""
+
+def cover():
+    return f"""
+<div class="frame"><div class="frame2">
+  <div class="c-top">KOSHER CRUISE OPERATIONS</div>
+  <div class="c-emblem">{EMBLEM}</div>
+  <div class="c-kicker">מדריך מקצועי</div>
+  <div class="c-title">ניהול הכשרות</div>
+  <div class="c-title2">באוניות קרוז</div>
+  <div class="c-orn"><span></span><i>◆</i><span></span></div>
+  <div class="c-for">למשגיחי כשרות ולמנהלי הקבוצה</div>
+  <div class="c-scope">מההכנות להפלגה ועד סגירת המטבח</div>
+  <div class="c-foot">מהדורה {VERSION}</div>
+</div></div>"""
+
+def back():
+    return f"""
+<div class="frame"><div class="frame2 b-in">
+  <div class="c-emblem">{EMBLEM}</div>
+  <div class="b-he">בכל ספק – עוצרים ושואלים</div>
+  <div class="b-en">ALWAYS ASK THE KOSHER CHEF</div>
+  <div class="c-orn"><span></span><i>◆</i><span></span></div>
+  <div class="b-small">ניהול הכשרות באוניות קרוז · מדריך מקצועי · מהדורה {VERSION}</div>
+</div></div>"""
+
+sheets = []
+for n, (kind, key, body, cls, part) in enumerate(seq, 1):
+    if kind == "cover":
+        sheets.append(f'<div class="sheet dark cover">{cover()}</div>')
+    elif kind == "back":
+        sheets.append(f'<div class="sheet dark back">{back()}</div>')
+    elif kind == "divider":
+        sheets.append(f'<div class="sheet dark divider">{divider(body)}</div>')
+    elif kind == "half":
+        sheets.append(f'<div class="sheet half">{half()}</div>')
+    else:
+        content = toc_inner() if kind == "toc" else body
+        sheets.append(f"""<div class="sheet light {cls}">
+  <div class="hd"><span>ניהול הכשרות באוניות קרוז</span><span>{e(part or "")}</span></div>
+  <div class="content">{content}</div>
+  <div class="ft"><i>◆</i><span>{n}</span><i>◆</i></div>
+</div>""")
+
+(HERE / "manual.html").write_text(doc("".join(sheets)), encoding="utf-8")
+print("sheets:", len(sheets), pagemap)
