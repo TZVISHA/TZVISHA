@@ -55,7 +55,7 @@ def half():
     <div><b>מה הספר כולל</b>שבעה חלקים: הכנות להפלגה, הקמת מערך הכשרות, עבודה יומיומית, המסעדה והשירות, שבת באונייה, ניהול ובקרה, ונספחים מקצועיים להדפסה.</div>
     <div><b>עקרון היסוד</b>המשגיח שומר על רציפות הפיקוח – מקבלת חומרי הגלם ועד הגשת המנה לנוסע. בכל שאלה הלכתית – פונים לרב האחראי.</div>
   </div>
-  <div class="h-ed">מהדורה {VERSION} &nbsp;·&nbsp; {DATE}<br>{STATUS} &nbsp;·&nbsp; החוברת אינה מסומנת כמאושרת הלכתית עד לקבלת אישור בפועל</div>
+  <div class="h-ed">מהדורה {VERSION} &nbsp;·&nbsp; {DATE}<br>{STATUS} &nbsp;·&nbsp; הספר אינו מסומן כמאושר הלכתית עד לקבלת אישור בפועל</div>
 </div></div>"""
 
 def divider(part):
@@ -71,6 +71,13 @@ def divider(part):
   <div class="c-orn"><span></span><i>◆</i><span></span></div>
   <ul class="d-list {'many' if len(part['chapters']) > 9 else ''}">{items}</ul>
 </div></div></div>"""
+
+def notes_sheet():
+    lines = '<div class="lines">' + "<div></div>" * 26 + "</div>"
+    return ('<div class="sheet light cont"><div class="cband"><span class="cb-k">הערות</span>'
+            '<span class="cb-t">מקום לרישום הערות המשגיח</span></div>'
+            f'<div class="content"><h2>הערות</h2>{lines}</div>'
+            f'<div class="ft"><span class="ft-ed">מהדורה {VERSION} · {STATUS}</span><span class="ft-pg"><i>◆</i><b class="pgn"></b><i>◆</i></span><span class="ft-pt"></span></div></div>')
 
 def back():
     return f"""<div class="sheet dark back"><div class="bgpat"></div><div class="frame"><div class="frame2 b-in">
@@ -127,6 +134,8 @@ def build():
                 toc_data.append((c.get("label", "פרק " + c["num"]), c.get("toc_title", c["title"]), c["key"]))
             elif c.get("toc_front"):
                 toc_data.append(("", c["title"], c["key"]))
+    for _ in range(int(os.environ.get("MANUAL_PAD", "0"))):
+        seq.append(fixed(notes_sheet()))
     seq.append(fixed(back()))
     css = (HERE / "manual.css").read_text(encoding="utf-8")
     js = (HERE / "paginate.js").read_text(encoding="utf-8")
